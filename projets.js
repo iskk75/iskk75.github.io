@@ -67,37 +67,30 @@ const PROJETS = [
     titre: "Infrastructure Active Directory",
     cadre: "Formation",
     lieu: "IPSSI, Serris",
-    periode: "2025 – 2026 · laboratoire VMware",
-    resume: "Domaine novaconseil.local pour une PME de 40 salariés : deux contrôleurs de domaine, DNS, DHCP, partages par service et GPO.",
-    contexte: "Nova Conseil, PME fictive de 40 salariés répartis en 3 services (Direction, Comptabilité, Commercial), fonctionne sans serveur central : un compte différent sur chaque poste, des fichiers échangés par clé USB et aucun contrôle des accès.",
+    periode: "nov. – déc. 2026 · laboratoire VMware",
+    resume: "Domaine issak.local sous Windows Server 2022 : DNS, DHCP, trois services, partages protégés par groupe, script d'ouverture de session et GPO.",
+    contexte: "Mettre en place l'infrastructure d'identité d'une petite entreprise de trois services (Administration, Recherche et développement, Ventes) : comptes centralisés, adressage automatique, fichiers partagés par service et postes configurés automatiquement. Ce domaine sert aussi de base au projet GLPI (RP-05).",
     details: [
-      { titre: "Objectifs", liste: [
-        "Un compte unique par salarié, géré au même endroit",
-        "Des adresses IP attribuées automatiquement",
-        "Des dossiers partagés, protégés par service",
-        "Des postes configurés automatiquement",
-        "Un service qui continue si un serveur tombe en panne"
+      { titre: "Architecture", texte: "Un contrôleur de domaine SRV-AD sous Windows Server 2022 (adresse fixe 192.168.182.10 : AD DS, DNS, DHCP, partages et GPO) et un poste PC-CLIENT01 sous Windows 10 (adresse attribuée par DHCP), sur le réseau NAT de VMware 192.168.182.0/24, dont le DHCP intégré a été désactivé." },
+      { titre: "Réalisation", liste: [
+        "Promotion du serveur en contrôleur de domaine : nouvelle forêt issak.local, nom NetBIOS ISSAK",
+        "DNS : zone directe issak.local et zone inversée 182.168.192.in-addr.arpa, validées par nslookup",
+        "DHCP : étendue 192.168.182.0/24 avec les options 003 (passerelle), 006 (DNS) et 015 (nom de domaine)",
+        "Annuaire : trois unités d'organisation, trois groupes de sécurité globaux et six utilisateurs, en partie créés en PowerShell (New-ADUser)",
+        "Partages : second disque DATA réservé aux données, partage issak avec droits NTFS par groupe et énumération basée sur l'accès (ABE)",
+        "Script d'ouverture de session connexion.bat (lecteur réseau E:) et GPO_FondEcran liée au domaine",
+        "Poste client joint au domaine, puis tests avec whoami /groups, gpresult et accès aux dossiers de chaque service"
       ] },
-      { titre: "Architecture", texte: "Trois machines virtuelles sous VMware sur un réseau isolé 192.168.10.0/24 : SRV-CPD (contrôleur de domaine principal, DNS, DHCP, partages), SRV-CSD (contrôleur de domaine secondaire, DNS) et PC-01 (poste Windows 10 Pro du salarié)." },
-      { titre: "Démarche", liste: [
-        "Réseau : adresses IP fixes et nommage des serveurs",
-        "Domaine : rôle AD DS et DNS, nouvelle forêt novaconseil.local",
-        "DHCP : étendue de .100 à .150, autorisée dans l'Active Directory",
-        "Annuaire : une unité d'organisation et un groupe de sécurité par service, comptes créés aussi en PowerShell",
-        "Partages : un partage unique, droits NTFS par groupe et énumération basée sur l'accès",
-        "GPO : lecteurs réseau ciblés par groupe, fond d'écran imposé, panneau de configuration bloqué",
-        "Redondance : second contrôleur de domaine et réplication vérifiée avec repadmin",
-        "Tests : jonction du poste au domaine, gpresult et connexion avec le contrôleur principal éteint"
+      { titre: "Problèmes rencontrés et solutions", liste: [
+        "Comptes parasites d'une seule lettre après une erreur de boucle PowerShell : repérés par un filtre sur la longueur du nom, puis supprimés avec Remove-ADUser",
+        "Erreur système 67 sur net use : le disque DATA était passé hors ligne après un arrêt brutal ; remis en ligne avec Set-Disk, puis redémarrage du service LanmanServer"
       ] },
-      { titre: "Résultat", texte: "Chaque salarié se connecte avec un compte unique, retrouve automatiquement ses lecteurs réseau et ne voit que les dossiers de son service. Si SRV-CPD tombe en panne, SRV-CSD prend le relais pour les connexions." },
-      { titre: "Pistes d'amélioration", liste: [
-        "Serveur de fichiers dédié plutôt que sur un contrôleur de domaine",
-        "Basculement DHCP entre les deux serveurs",
-        "Sauvegarde de l'Active Directory",
-        "Méthode AGDLP avec des groupes de domaine local"
-      ] }
+      { titre: "Résultat", texte: "Les utilisateurs se connectent avec leur compte de domaine, reçoivent automatiquement leur configuration réseau, retrouvent leur lecteur réseau et ne voient que les dossiers de leur service." }
     ],
-    outils: ["Windows Server 2022", "AD DS", "DNS", "DHCP", "GPO", "PowerShell", "Windows 10 Pro", "VMware Workstation"],
+    documents: [
+      { label: "Compte rendu Active Directory (PDF, 17 pages)", href: "CR_Active_Directory_issak.local.pdf", telecharger: false }
+    ],
+    outils: ["Windows Server 2022", "AD DS", "DNS", "DHCP", "GPO", "NTFS", "PowerShell", "Windows 10", "VMware Workstation"],
     competences: ["B1.4", "B1.5"]
   },
   {
@@ -139,21 +132,41 @@ const PROJETS = [
   },
   {
     ref: "RP-05",
-    titre: "Supervision avec Zabbix",
+    titre: "Gestion de parc avec GLPI et Active Directory",
     cadre: "Formation",
     lieu: "IPSSI, Serris",
-    periode: "2025 – 2026",
-    resume: "Surveillance des serveurs et des switchs avec seuils d'alerte et notifications automatiques.",
-    contexte: "Détecter les pannes avant les utilisateurs grâce à une supervision centralisée.",
-    missions: [
-      "Installation du serveur Zabbix sur Debian",
-      "Ajout des hôtes Windows et Linux par agent",
-      "Supervision SNMP des switchs",
-      "Seuils d'alerte et notifications par mail",
-      "Auto-formation sur la documentation officielle"
+    periode: "nov. – déc. 2026 · laboratoire VMware",
+    resume: "GLPI 10 sous Debian, connexion des utilisateurs par LDAP, inventaire automatique des postes par un agent déployé par GPO, puis mise à jour de GLPI.",
+    contexte: "Centraliser l'inventaire du parc et l'assistance aux utilisateurs avec GLPI, en s'appuyant sur le domaine issak.local (RP-02) : les utilisateurs se connectent avec leur compte Windows et les postes s'inventorient tout seuls.",
+    details: [
+      { titre: "Architecture", texte: "Un serveur debian-glpi sous Debian 12 (adresse fixe 192.168.182.20 : Apache, PHP 8.2, MariaDB et GLPI), le contrôleur de domaine SRV-AD et le poste PC-CLIENT01 sous Windows 10, membre du domaine." },
+      { titre: "Réalisation", liste: [
+        "Installation de la pile Apache, MariaDB et PHP 8.2, et d'une base glpi avec un utilisateur dédié (moindre privilège)",
+        "Installation de GLPI 10.0.17 depuis l'archive officielle, puis sécurisation : script d'installation supprimé, cookies de session en HttpOnly, mots de passe par défaut changés",
+        "Liaison LDAP avec l'annuaire par un compte de service en lecture seule ; seuls les comptes actifs peuvent se connecter",
+        "Profil Self-Service pour les utilisateurs du domaine, qui créent et suivent leurs tickets",
+        "Déploiement silencieux de GLPI Agent 1.21 par un script de démarrage dans GPO_AgentGLPI, après vérification de l'empreinte SHA-256",
+        "Inventaire automatique de PC-CLIENT01 : fabricant, modèle, numéro de série, système et logiciels",
+        "Mise à jour de 10.0.17 vers 10.0.28 avec instantané, sauvegarde SQL et des fichiers, conservation de la clé glpicrypt.key et migration de la base"
+      ] },
+      { titre: "Problèmes rencontrés et solutions", liste: [
+        "Agent non installé : diagnostic par élimination (gpresult, journaux, registre, Get-GPOReport) ; le script n'avait pas été enregistré dans la GPO",
+        "Inventaire non reçu : l'agent lancé en mode verbeux a montré que l'option d'inventaire n'était pas sauvegardée côté serveur",
+        "Mot de passe root de la Debian perdu : réinitialisation par GRUB (init=/bin/bash), qui montre pourquoi l'accès console doit être protégé"
+      ] },
+      { titre: "Résultat", texte: "Le parc est géré de façon centralisée : connexion à GLPI avec le compte de domaine, agent installé automatiquement sur les postes, inventaire sans saisie manuelle et GLPI à jour des correctifs de sécurité de sa branche." },
+      { titre: "Pistes d'amélioration", liste: [
+        "HTTPS pour GLPI et LDAPS (port 636) pour l'annuaire",
+        "Racine web d'Apache sur le dossier public de GLPI",
+        "Sauvegardes automatisées et externalisées",
+        "Inscription de l'inventaire au registre des traitements (RGPD)"
+      ] }
     ],
-    outils: ["Zabbix", "SNMP", "Debian", "PostgreSQL"],
-    competences: ["B1.1", "B1.6"]
+    documents: [
+      { label: "Compte rendu complet GLPI et Active Directory (PDF, 43 pages)", href: "CR_TP_GLPI_AD.pdf", telecharger: false }
+    ],
+    outils: ["GLPI 10", "GLPI Agent", "Debian 12", "Apache", "MariaDB", "PHP 8.2", "LDAP", "GPO", "VMware Workstation"],
+    competences: ["B1.1", "B1.2", "B1.5"]
   },
   {
     ref: "RP-06",
