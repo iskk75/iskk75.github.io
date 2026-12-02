@@ -88,6 +88,8 @@ const PROJETS = [
       { titre: "Résultat", texte: "Les utilisateurs se connectent avec leur compte de domaine, reçoivent automatiquement leur configuration réseau, retrouvent leur lecteur réseau et ne voient que les dossiers de leur service." }
     ],
     documents: [
+      { label: "Voir la présentation (PDF)", href: "RP-02-Active-Directory-issak.local.pdf" },
+      { label: "PowerPoint (.pptx)", href: "RP-02-Active-Directory-issak.local.pptx", telecharger: true },
       { label: "Compte rendu Active Directory (PDF, 17 pages)", href: "CR_Active_Directory_issak.local.pdf", telecharger: false }
     ],
     outils: ["Windows Server 2022", "AD DS", "DNS", "DHCP", "GPO", "NTFS", "PowerShell", "Windows 10", "VMware Workstation"],
@@ -163,6 +165,8 @@ const PROJETS = [
       ] }
     ],
     documents: [
+      { label: "Voir la présentation (PDF)", href: "RP-05-GLPI-Active-Directory.pdf" },
+      { label: "PowerPoint (.pptx)", href: "RP-05-GLPI-Active-Directory.pptx", telecharger: true },
       { label: "Compte rendu complet GLPI et Active Directory (PDF, 43 pages)", href: "CR_TP_GLPI_AD.pdf", telecharger: false }
     ],
     outils: ["GLPI 10", "GLPI Agent", "Debian 12", "Apache", "MariaDB", "PHP 8.2", "LDAP", "GPO", "VMware Workstation"],
