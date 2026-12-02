@@ -55,7 +55,7 @@ function ouvrirDetail(i) {
   let html =
     '<span class="label">' + p.ref + "</span>" +
     '<h3 id="detail-titre">' + p.titre + "</h3>" +
-    '<p class="cadre">' + p.cadre + " · " + p.lieu + " · " + p.periode + "</p>" +
+    '<p class="cadre">' + p.cadre + " · " + p.lieu + (p.periode ? " · " + p.periode : "") + "</p>" +
     "<h4>Contexte</h4><p>" + p.contexte + "</p>";
   if (p.missions) html += "<h4>Missions</h4>" + liste(p.missions);
   // Rubriques libres (Mon rôle, Démarche, Résultat…) : texte ou liste
@@ -143,7 +143,7 @@ if (!moinsAnimations) {
 /* ---------- 7. Apparition des blocs au défilement ---------- */
 // On marque les éléments à animer, puis un IntersectionObserver ajoute
 // la classe "visible" quand ils entrent dans l'écran.
-document.querySelectorAll(".section .label, .section h2, .sous-titre, .ledger > li, .domaines article, .stats div, .table-scroll, .accordeon details, .ligne, .sources")
+document.querySelectorAll(".section .label, .section h2, .sous-titre, .ledger > li, .domaines article, .travail, .stats div, .table-scroll, .accordeon details, .ligne, .sources, .fil > li")
   .forEach(function (el) {
     el.classList.add("reveal");
     // décalage en cascade entre éléments voisins

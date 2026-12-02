@@ -27,7 +27,7 @@ const PROJETS = [
     titre: "Déploiement de terminaux mobiles par MDM",
     cadre: "Alternance",
     lieu: "ZETES France, Antony",
-    periode: "sept. 2023 – juin 2025",
+    periode: "",
     resume: "Préparation et configuration de 3 à 300 terminaux Honeywell et Zebra par commande, via le MDM SOTI, pour Carrefour, DHL, Renault…",
     contexte: "ZETES prépare et configure des terminaux mobiles industriels (terminaux de poche, PDA, tablettes Honeywell et Zebra) pour des clients de la grande distribution, de la logistique et de l'industrie : Boulanger, Carrefour, DHL, Lactalis, Renault, Brink's, ainsi que des commerçants indépendants. Les commandes allaient de 3 à 300 terminaux, livrés surtout en France et parfois à l'étranger. La réception et l'expédition des colis étaient gérées par un service logistique dédié.",
     details: [
@@ -97,20 +97,44 @@ const PROJETS = [
   },
   {
     ref: "RP-03",
-    titre: "Segmentation réseau par VLAN",
+    titre: "Routage inter-VLAN, OSPF et haute disponibilité HSRP",
     cadre: "Formation",
     lieu: "IPSSI, Serris",
-    periode: "2025 – 2026",
-    resume: "Réseau d'entreprise segmenté par service, avec routage inter-VLAN et DHCP sur équipements Cisco.",
-    contexte: "Séparer les flux des services Direction, Comptabilité et Production pour améliorer la sécurité.",
-    missions: [
-      "Plan d'adressage IP et sous-réseaux",
-      "Création des VLAN et des ports trunk",
-      "Routage inter-VLAN (router-on-a-stick)",
-      "Serveur DHCP avec relais",
-      "Maquette et tests sous Packet Tracer"
+    periode: "oct. 2026 · Cisco Packet Tracer",
+    resume: "Deux VLAN reliés par un routeur (Router-on-a-Stick), puis quatre sites reliés par OSPF et une passerelle redondante HSRP qui maintient le service pendant une panne.",
+    contexte: "Deux TP complémentaires : séparer les postes par VLAN tout en les faisant communiquer par un routeur, puis relier plusieurs sites avec un routage dynamique qui contourne les pannes et supprimer le point unique de défaillance de la passerelle d'un site.",
+    details: [
+      { titre: "Partie 1 · Routage inter-VLAN", liste: [
+        "Sécurisation de base du routeur 2911 et du switch 2960 : mots de passe console et VTY, enable secret, bannière, SSH version 2",
+        "VLAN 10 (192.168.10.0/24) et VLAN 20 (192.168.20.0/24), ports des PC en mode access",
+        "Port Gig0/1 en trunk 802.1Q, sous-interfaces G0/0.10 et G0/0.20 sur le routeur",
+        "Test : PC1 (VLAN 10) joint PC4 (VLAN 20), TTL 127 qui prouve le passage par le routeur"
+      ] },
+      { titre: "Partie 2 · OSPF et HSRP", liste: [
+        "NAT overload sur les routeurs des sous-traitants, qui utilisent le même réseau privé",
+        "OSPF processus 1, area 0, router-id par routeur, interfaces LAN en passive-interface",
+        "Vérifications : voisins en état FULL, routes apprises [110/65], accès web aux serveurs distants",
+        "Coupure d'un lien : OSPF recalcule et passe par un autre routeur (coût 129) ; bandwidth 64 porte le coût à 1562",
+        "HSRP groupe 10 entre RtA et RtA-bis, adresse virtuelle 192.168.0.252, priorité 150 et preempt"
+      ] },
+      { titre: "Problèmes rencontrés et solutions", liste: [
+        "Le sujet indiquait le port Fa0/11 alors que PC3 était câblé sur Fa0/10 : configuration faite selon le câblage réel, après vérification",
+        "Avant OSPF, les PC ne traversaient pas les routeurs de liaison : routes inconnues, corrigé par le routage dynamique"
+      ] },
+      { titre: "Résultat", texte: "Le réseau est segmenté, routé automatiquement et tolérant à la panne : lien coupé ou routeur RtA débranché, PC-A continue de joindre Serv-E sans aucune modification." },
+      { titre: "Pistes d'amélioration", liste: [
+        "ACL entre VLAN (par exemple interdire le VLAN 30 vers le VLAN 40)",
+        "Authentification OSPF entre routeurs",
+        "HSRP sur les autres sites"
+      ] }
     ],
-    outils: ["Cisco IOS", "Packet Tracer", "Switchs 2960", "Routeur 4321"],
+    documents: [
+      { label: "Voir la présentation (PDF)", href: "RP-03-Routage-VLAN-OSPF-HSRP.pdf" },
+      { label: "PowerPoint (.pptx)", href: "RP-03-Routage-VLAN-OSPF-HSRP.pptx", telecharger: true },
+      { label: "Compte rendu Router-on-a-Stick (PDF, 7 pages)", href: "CR_TP_InterVLAN_Router-on-a-Stick.pdf", telecharger: false },
+      { label: "Compte rendu OSPF et HSRP (PDF, 7 pages)", href: "CR_TP_OSPF_HSRP.pdf", telecharger: false }
+    ],
+    outils: ["Cisco IOS", "Packet Tracer", "Routeur 2911", "Switch 2960", "802.1Q", "OSPF", "NAT", "HSRP", "SSH"],
     competences: ["B1.4", "B1.5"]
   },
   {

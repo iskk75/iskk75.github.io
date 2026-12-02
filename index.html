@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&family=JetBrains+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202">
+  <link rel="stylesheet" href="style.css?v=20261202c">
 </head>
 <body>
 
@@ -22,6 +22,7 @@
       <nav aria-label="Menu principal">
         <a href="#parcours">Parcours</a>
         <a href="#realisations">Réalisations</a>
+        <a href="#travaux">Autres travaux</a>
         <a href="#synthese">Synthèse E5</a>
         <a href="#veille">Veille</a>
         <a href="#contact">Contact</a>
@@ -81,10 +82,11 @@
           <div>
             <h3>BTS SIO, option SISR <span class="tag">Formation</span></h3>
             <p class="lieu">IPSSI, Serris · en alternance</p>
+            <p class="attestation"><a href="Certificat_scolarite_BTS_SIO_2025-2026.pdf" target="_blank" rel="noopener">Certificat de scolarité 2025-2026 (PDF) ›</a></p>
           </div>
         </li>
         <li>
-          <span class="date">2025 – 2026</span>
+          <span class="date">Depuis 2025</span>
           <div>
             <h3>Technicien IT, maintenance des infrastructures clients <span class="tag">Alternance</span></h3>
             <p class="lieu">JILITI, Rungis</p>
@@ -97,7 +99,7 @@
           </div>
         </li>
         <li>
-          <span class="date">2023 – 2025</span>
+          <span class="date">2 ans</span>
           <div>
             <h3>Technicien support helpdesk <span class="tag">Alternance</span></h3>
             <p class="lieu">ZETES France, Antony</p>
@@ -122,7 +124,7 @@
         <article>
           <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="3" width="8" height="6" rx="1"/><rect x="3" y="23" width="8" height="6" rx="1"/><rect x="21" y="23" width="8" height="6" rx="1"/><path d="M16 9v10M7 23v-4h18v4"/></svg>
           <h3>Réseaux</h3>
-          <p>VLAN, routage, adressage IP, DHCP et DNS sur équipements Cisco.</p>
+          <p>VLAN, routage OSPF, redondance HSRP, NAT et adressage IP sur équipements Cisco.</p>
         </article>
         <article>
           <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="8" rx="1"/><rect x="5" y="15" width="22" height="8" rx="1"/><path d="M9 8h1M9 19h1M14 8h8M14 19h8M12 28h8M16 23v5"/></svg>
@@ -147,6 +149,39 @@
       <noscript><p>Activez JavaScript pour afficher les réalisations.</p></noscript>
     </section>
 
+    <!-- ===== Autres travaux (comptes rendus de TP) ===== -->
+    <section class="container section" id="travaux">
+      <p class="label">Autres travaux</p>
+      <h2>Comptes rendus de TP</h2>
+      <p class="sous-titre">D'autres travaux pratiques réalisés en formation, chacun documenté par un compte rendu complet : démarche, configurations, tests et problèmes rencontrés.</p>
+      <div class="travaux">
+        <a class="travail" href="CR_TP_DATACLOUD_Services.pdf" target="_blank" rel="noopener">
+          <span class="date">Déc. 2026 · Packet Tracer</span>
+          <h3>DATACLOUD SERVICES : réseau segmenté et sécurisé</h3>
+          <p>Cinq VLAN, routage inter-VLAN, DHCP, DNS et Web, sécurisation SSH, filtrage par ACL et redondance STP.</p>
+          <span class="lien">Compte rendu (PDF, 28 pages) ›</span>
+        </a>
+        <a class="travail" href="CR_TP_QoS_Cisco.pdf" target="_blank" rel="noopener">
+          <span class="date">Nov. 2026 · Packet Tracer</span>
+          <h3>Qualité de service sur un routeur Cisco</h3>
+          <p>Classification du trafic et marquage DSCP avec la méthode MQC : un poste prioritaire, les flux FTP en priorité basse.</p>
+          <span class="lien">Compte rendu (PDF, 21 pages) ›</span>
+        </a>
+        <a class="travail" href="CR_TP_ACL_IPv4.pdf" target="_blank" rel="noopener">
+          <span class="date">Nov. 2026 · Packet Tracer</span>
+          <h3>Listes de contrôle d'accès IPv4</h3>
+          <p>Réseau multisite sous OSPF et SSH, puis filtrage par ACL standard, nommées et étendues (ICMP, HTTP, HTTPS, FTP).</p>
+          <span class="lien">Compte rendu (PDF, 24 pages) ›</span>
+        </a>
+        <a class="travail" href="CR_TP_TrueNAS.pdf" target="_blank" rel="noopener">
+          <span class="date">Nov. 2026 · VMware</span>
+          <h3>NAS TrueNAS CORE 13</h3>
+          <p>Volume RAID-Z, partages SMB avec droits, accès distant par VPN OpenVPN et snapshots planifiés.</p>
+          <span class="lien">Compte rendu (PDF, 28 pages) ›</span>
+        </a>
+      </div>
+    </section>
+
     <!-- ===== Tableau de synthèse E5 (généré par script.js) ===== -->
     <section class="container section" id="synthese">
       <p class="label">Épreuve E5</p>
@@ -167,9 +202,47 @@
       <h2>Les passkeys et la fin des mots de passe</h2>
       <p class="sous-titre">Sujet suivi depuis septembre 2025. J'étudie l'adoption des passkeys (norme FIDO2 / WebAuthn) et ce qu'elles changent pour la sécurité des comptes dans les organisations.</p>
       <dl class="sources">
-        <div><dt>Sources</dt><dd>CERT-FR, ANSSI, FIDO Alliance, Le Monde Informatique</dd></div>
+        <div><dt>Sources</dt><dd>FIDO Alliance, Microsoft, BleepingComputer, Help Net Security, CERT-FR, Centre canadien pour la cybersécurité</dd></div>
         <div><dt>Outils</dt><dd>Feedly, alertes Google</dd></div>
       </dl>
+
+      <h3 class="veille-titre">Fil de veille 2026</h3>
+      <ol class="fil">
+        <li>
+          <span class="date">26 janv. 2026</span>
+          <div>
+            <h4><a href="https://www.helpnetsecurity.com/2026/01/26/microsoft-auto-enable-entra-id-passkeys/" target="_blank" rel="noopener">Entra ID active les profils de passkeys</a> <span class="source">Help Net Security</span></h4>
+            <p>À partir de mars 2026, Microsoft Entra ID active automatiquement les profils de passkeys et accepte les passkeys synchronisées, en plus des clés liées à un appareil.</p>
+            <p class="retiens"><b>Ce que j'en retiens :</b> l'administrateur doit choisir quels types de passkeys il autorise. Une clé physique ou liée au poste est plus sûre pour les comptes à privilèges ; une passkey synchronisée est plus pratique pour les utilisateurs.</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">7 mai 2026</span>
+          <div>
+            <h4><a href="https://fidoalliance.org/fido-alliance-reports-accelerating-global-passkey-adoption-on-world-passkey-day-2026/" target="_blank" rel="noopener">State of Passkeys 2026</a> <span class="source">FIDO Alliance</span></h4>
+            <p>Pour la Journée mondiale des passkeys, la FIDO Alliance estime à 5 milliards le nombre de passkeys utilisées. 90 % des personnes interrogées connaissent les passkeys et 75 % en ont activé au moins une ; environ deux tiers des entreprises les déploient ou les testent pour leurs salariés.</p>
+            <p class="retiens"><b>Ce que j'en retiens :</b> le sujet n'est plus une expérimentation. Les utilisateurs que j'assiste au support en ont déjà sur leurs comptes personnels : il faut savoir les accompagner.</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">14 juil. 2026</span>
+          <div>
+            <h4><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-entra-id-gets-passkeys-default-authentication-starting-september/" target="_blank" rel="noopener">Les passkeys deviennent la méthode par défaut d'Entra ID</a> <span class="source">BleepingComputer</span></h4>
+            <p>Depuis le 1<sup>er</sup> septembre 2026, les utilisateurs qui s'authentifient par SMS ou appel vocal sont invités à enregistrer une passkey. Les SMS et appels fournis par Microsoft seront retirés le 1<sup>er</sup> février 2027.</p>
+            <p class="retiens"><b>Ce que j'en retiens :</b> c'est l'annonce la plus concrète pour un technicien. Une entreprise sous Microsoft 365 doit préparer ses utilisateurs avant février 2027, sinon le support recevra de nombreux appels de comptes bloqués.</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">Oct. 2026</span>
+          <div>
+            <h4><a href="https://fidoalliance.org/passkey-index-2026/" target="_blank" rel="noopener">Passkey Index 2026</a> <span class="source">FIDO Alliance</span></h4>
+            <p>Les passkeys passent « du déploiement à l'adoption » : elles ne sont plus seulement proposées, elles sont utilisées au quotidien. L'Alliance estime désormais leur nombre à 7 milliards.</p>
+            <p class="retiens"><b>Ce que j'en retiens :</b> l'étude note que certains sites proposent encore le mot de passe avant la passkey, ce qui freine son usage. La technique ne suffit pas : l'ordre des choix présentés à l'utilisateur compte aussi.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="veille-titre">Synthèse</h3>
       <div class="accordeon">
         <details open>
           <summary>Fonctionnement des passkeys</summary>
@@ -185,7 +258,7 @@
         </details>
         <details>
           <summary>Ce que j'en retiens</summary>
-          <p>Les passkeys ne sont pas qu'un confort : elles suppriment la cause d'une grande partie des piratages de comptes, le mot de passe volé ou réutilisé. Ce qui m'a le plus marqué, c'est qu'une passkey est liée au nom de domaine du site : même un utilisateur qui clique sur un lien de phishing ne peut pas la donner à un faux site. Pour un technicien systèmes et réseaux, le travail change : moins de réinitialisations de mots de passe au support, mais davantage de gestion des appareils (perte, remplacement, clé de secours) et d'accompagnement des utilisateurs. Dans mes TP Active Directory et GLPI, toute l'authentification reposait encore sur des mots de passe ; en entreprise, c'est ce que je ferais évoluer en premier, en commençant par les comptes administrateurs, les plus sensibles. La transition sera progressive : mots de passe et passkeys vont cohabiter longtemps, notamment pour les applications anciennes.</p>
+          <p>Les passkeys ne sont pas qu'un confort : elles suppriment la cause d'une grande partie des piratages de comptes, le mot de passe volé ou réutilisé. Ce qui m'a le plus marqué, c'est qu'une passkey est liée au nom de domaine du site : même un utilisateur qui clique sur un lien de phishing ne peut pas la donner à un faux site. L'année 2026 a fait passer le sujet de la théorie à la pratique, avec Microsoft qui en fait la méthode par défaut d'Entra ID et retire les SMS en février 2027. Pour un technicien systèmes et réseaux, le travail change : moins de réinitialisations de mots de passe au support, mais davantage de gestion des appareils (perte, remplacement, clé de secours) et d'accompagnement des utilisateurs. Dans mes TP Active Directory et GLPI, toute l'authentification reposait encore sur des mots de passe ; en entreprise, c'est ce que je ferais évoluer en premier, en commençant par les comptes administrateurs, les plus sensibles. La transition sera progressive : mots de passe et passkeys vont cohabiter longtemps, notamment pour les applications anciennes et les annuaires Active Directory locaux.</p>
         </details>
       </div>
     </section>
@@ -221,8 +294,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- projets.js doit être chargé AVANT script.js, qui utilise ses données -->
-  <script src="projets.js?v=20261202b"></script>
-  <script src="script.js?v=20261202"></script>
+  <script src="projets.js?v=20261202c"></script>
+  <script src="script.js?v=20261202c"></script>
 
 </body>
 </html>
