@@ -402,3 +402,25 @@ document.querySelectorAll(".tuile, .porte").forEach(function (t) {
     t.style.setProperty("--my", (e.clientY - r.top) + "px");
   });
 });
+
+/* ---------- 18. Présentation à l'oral : flèches ← → pour changer de page ---------- */
+// Comme un diaporama : → page suivante, ← page précédente (sauf dans un champ de saisie).
+(function () {
+  const suivant = document.querySelector(".suite-suiv, .voisins .suite-suiv");
+  const precedent = document.querySelector(".suite-prec, .voisins .suite-prec");
+  const accueil = document.body.dataset.page === "index";
+  addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (/^(input|textarea|select)$/i.test(e.target.tagName) || document.querySelector("dialog[open]")) return;
+    if (e.key === "ArrowRight") {
+      const cible = suivant ? suivant.href : (accueil ? "parcours.html" : null);
+      if (cible) { e.preventDefault(); location.href = cible; }
+    } else if (e.key === "ArrowLeft") {
+      const cible = precedent ? precedent.href : (document.body.dataset.page === "contact" ? "veille.html" : null);
+      if (cible) { e.preventDefault(); location.href = cible; }
+    }
+  });
+  // Petite aide dans le pied de page
+  const pied = document.querySelector(".pied-inner");
+  if (pied) pied.insertAdjacentHTML("beforeend", '<span class="clavier"><kbd>←</kbd><kbd>→</kbd> pour changer de page</span>');
+})();
