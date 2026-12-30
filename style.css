@@ -191,21 +191,71 @@ img { max-width: 100%; display: block; }
 .jauge { flex: 1; height: 1px; background: var(--trait); max-width: 240px; }
 .jauge i { display: block; height: 100%; background: var(--signal); transform-origin: left; transform: scaleX(0); }
 
-/* ---------- 6. Chiffres clés ---------- */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--trait); }
-.stats div { padding: 40px 24px 40px 0; }
-.stats div + div { padding-left: 24px; border-left: 1px solid var(--trait); }
-.stats strong {
-  display: block; font: 800 clamp(56px, 7vw, 104px)/.85 var(--display); font-stretch: 62%;
-  text-transform: uppercase; color: var(--encre); font-variant-numeric: tabular-nums;
+/* ---------- 6. Chiffres clés : grille de tuiles ("bento") ---------- */
+.stats {
+  display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 12px;
+  padding-block: clamp(40px, 6vw, 80px) 0;
 }
-.stats div:first-child strong { color: var(--signal); }
-.stats span { display: block; margin-top: 14px; font-size: 14px; color: var(--acier); max-width: 22ch; }
-@media (max-width: 760px) {
+.tuile {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; gap: 6px; min-height: 280px; padding: 26px;
+  border-radius: 24px; background: var(--graphite); border: 1px solid var(--trait);
+  transition: translate .6s var(--courbe), border-color .4s, opacity .9s var(--courbe);
+}
+.tuile:hover { translate: 0 -6px; border-color: rgba(243, 241, 236, .28); }
+/* Lueur qui suit la souris (script.js donne --mx / --my) */
+.tuile::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--signal) 16%, transparent), transparent 65%);
+}
+.tuile:hover::before { opacity: 1; }
+.tuile-label { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acier); }
+.tuile strong {
+  display: block; margin-top: auto; font: 800 clamp(64px, 7vw, 112px)/.82 var(--display); font-stretch: 62%;
+  text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--encre);
+}
+.tuile p { font-size: 15px; color: var(--acier); }
+
+/* Tuile expérience : aplat signal + frise des alternances */
+.tuile-xp { background: var(--signal); border-color: var(--signal); color: var(--nuit); }
+.tuile-xp::before { background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .25), transparent 65%); }
+.tuile-xp .tuile-label, .tuile-xp p { color: rgba(10, 11, 13, .7); }
+.tuile-xp strong { color: var(--nuit); font-size: clamp(80px, 10vw, 160px); }
+.frise { display: grid; grid-template-columns: 2fr 1.3fr; gap: 6px; margin-top: 22px; }
+.seg { display: grid; gap: 6px; font-size: 13px; }
+.seg i { height: 8px; border-radius: 8px; background: rgba(10, 11, 13, .2); overflow: hidden; position: relative; }
+.seg i::after {
+  content: ""; position: absolute; inset: 0; background: var(--nuit); border-radius: inherit;
+  transform-origin: left; transform: scaleX(0); transition: transform 1.2s var(--courbe);
+}
+.seg-2 i::after { transition-delay: .9s; background: repeating-linear-gradient(90deg, var(--nuit) 0 10px, transparent 10px 14px); }
+.tuile-xp.visible .seg i::after { transform: scaleX(1); }
+.seg b { font-weight: 700; }
+.seg small { font: 500 11px/1 var(--mono); color: rgba(10, 11, 13, .65); }
+
+/* Tuile entreprises : deux pastilles */
+.puces { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.puces li { padding: 8px 12px; border-radius: 99px; border: 1px solid var(--trait); font-size: 13px; font-weight: 600; }
+
+/* Tuile réalisations : une case par réalisation, qui s'allume l'une après l'autre */
+.cases { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 16px; }
+.cases i { aspect-ratio: 1; border-radius: 5px; background: var(--graphite-2); border: 1px solid var(--trait); transition: background .4s, border-color .4s; transition-delay: calc(var(--i) * 110ms + .2s); }
+.tuile-rp.visible .cases i { background: var(--signal); border-color: var(--signal); }
+
+/* Tuile compétences : anneau de progression derrière le chiffre */
+.anneau-comp { position: absolute; top: 18px; right: 18px; width: 92px; height: 92px; }
+.anneau-comp svg { width: 100%; height: 100%; rotate: -90deg; }
+.anneau-comp circle { fill: none; stroke-width: 8; stroke-linecap: round; }
+.anneau-comp .fond { stroke: var(--graphite-2); }
+.anneau-comp .plein { stroke: var(--signal); stroke-dasharray: 326.7; stroke-dashoffset: 326.7; transition: stroke-dashoffset 1.6s var(--courbe) .2s; }
+.tuile-comp.visible .anneau-comp .plein { stroke-dashoffset: calc(326.7 * (1 - var(--ratio, 1))); }
+
+@media (max-width: 960px) {
   .stats { grid-template-columns: 1fr 1fr; }
-  .stats div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .stats div:nth-child(n+3) { border-top: 1px solid var(--trait); }
+  .tuile-xp, .tuile-comp { grid-column: 1 / -1; min-height: 240px; }
+  .tuile { min-height: 220px; }
 }
+@media (max-width: 420px) { .tuile { padding: 20px; } .anneau-comp { width: 70px; height: 70px; } }
 
 /* ---------- 7. Bandeau d'outils sur aplat signal ---------- */
 .bandeau {
@@ -643,4 +693,5 @@ dialog[open] #detail-contenu > * { animation: ouvre .6s var(--courbe) both; }
   .services-liste p { max-height: none; opacity: 1; margin: 10px 0 18px; }
   .srv-nom { color: var(--encre); }
   .cube { opacity: 1; translate: none; }
+  .seg i::after { transform: none; } .cases i { background: var(--signal); } .anneau-comp .plein { stroke-dashoffset: calc(326.7 * (1 - var(--ratio, 1))); }
 }

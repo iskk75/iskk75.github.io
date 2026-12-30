@@ -113,6 +113,9 @@ document.getElementById("legende").innerHTML =
 const couvertes = codes.filter(c => PROJETS.some(p => p.competences.includes(c))).length;
 document.getElementById("nb-projets").textContent = PROJETS.length;
 document.getElementById("nb-competences").textContent = couvertes + "/" + codes.length;
+// Tuile "réalisations" : une case par réalisation ; tuile "compétences" : anneau rempli à la bonne proportion
+document.getElementById("cases").innerHTML = PROJETS.map((p, i) => '<i style="--i:' + i + '" title="' + p.ref + '"></i>').join("");
+document.getElementById("anneau-comp").style.setProperty("--ratio", couvertes / codes.length);
 
 /* ---------- 5. Copier l'adresse e-mail ---------- */
 const toast = document.getElementById("toast");
@@ -142,7 +145,7 @@ document.querySelectorAll(".titre, .geant").forEach(function (t) {
     .join("");
   t.classList.add("reveal-titre");
 });
-document.querySelectorAll(".kicker, .sous-titre, .ledger > li, .domaines article, .stats div, .travail, .table-scroll, .fil > li, .accordeon details, .ligne, .sources, .profil, .filtres")
+document.querySelectorAll(".kicker, .sous-titre, .ledger > li, .tuile, .travail, .table-scroll, .fil > li, .accordeon details, .ligne, .sources, .profil, .filtres")
   .forEach(function (el) {
     if (el.closest(".hero")) return;
     el.classList.add("reveal");
@@ -170,7 +173,7 @@ if (!moinsAnimations) {
   const obs = new IntersectionObserver(function (entrees) {
     entrees.forEach(function (e) { if (e.isIntersecting) { animerCompteur(e.target); obs.unobserve(e.target); } });
   }, { threshold: 0.6 });
-  document.querySelectorAll(".stats strong").forEach(el => obs.observe(el));
+  document.querySelectorAll(".tuile strong").forEach(el => obs.observe(el));
 }
 
 /* ---------- 8. Navigation : pilule qui se compacte, lien actif ---------- */
@@ -322,3 +325,12 @@ cubes.innerHTML = codes.map(function (c) {
 }).join("");
 cubes.classList.add("reveal");
 observateur.observe(cubes);
+
+/* ---------- 17. Tuiles des chiffres clés : lueur qui suit la souris ---------- */
+document.querySelectorAll(".tuile").forEach(function (t) {
+  t.addEventListener("pointermove", function (e) {
+    const r = t.getBoundingClientRect();
+    t.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    t.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+});

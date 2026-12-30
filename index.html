@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261230">
+  <link rel="stylesheet" href="style.css?v=20261230b">
   <!-- three.js (moteur 3D) est livré avec le site, dans vendor/ : aucune dépendance externe -->
   <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
@@ -89,10 +89,38 @@
 
     <!-- ===== Chiffres clés ("6" et "6/6" calculés par script.js depuis projets.js) ===== -->
     <section class="stats wrap" aria-label="Chiffres clés">
-      <div><strong>3 ans</strong><span>d'expérience en alternance</span></div>
-      <div><strong>2</strong><span>entreprises : ZETES France, JILITI</span></div>
-      <div><strong id="nb-projets">6</strong><span>réalisations documentées</span></div>
-      <div><strong id="nb-competences">6/6</strong><span>compétences du bloc 1 couvertes</span></div>
+      <!-- Tuile 1 : l'expérience, sur aplat signal, avec la frise des alternances -->
+      <article class="tuile tuile-xp">
+        <span class="tuile-label">Expérience</span>
+        <strong>3 ans</strong>
+        <p>d'expérience en alternance</p>
+        <div class="frise" aria-hidden="true">
+          <span class="seg seg-1"><i></i><b>ZETES France</b><small>2 ans</small></span>
+          <span class="seg seg-2"><i></i><b>JILITI</b><small>depuis 2025</small></span>
+        </div>
+      </article>
+      <!-- Tuile 2 : les entreprises -->
+      <article class="tuile tuile-ent">
+        <span class="tuile-label">Entreprises</span>
+        <strong>2</strong>
+        <ul class="puces"><li>ZETES France</li><li>JILITI</li></ul>
+      </article>
+      <!-- Tuile 3 : les réalisations, une case par réalisation (remplie par script.js) -->
+      <article class="tuile tuile-rp">
+        <span class="tuile-label">Réalisations</span>
+        <strong id="nb-projets">6</strong>
+        <p>documentées</p>
+        <div class="cases" id="cases" aria-hidden="true"></div>
+      </article>
+      <!-- Tuile 4 : les compétences, un anneau de progression (rempli par script.js) -->
+      <article class="tuile tuile-comp">
+        <span class="tuile-label">Bloc 1</span>
+        <div class="anneau-comp" id="anneau-comp" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><circle class="fond" cx="60" cy="60" r="52"/><circle class="plein" cx="60" cy="60" r="52"/></svg>
+        </div>
+        <strong id="nb-competences">6/6</strong>
+        <p>compétences couvertes</p>
+      </article>
     </section>
 
     <!-- ===== Bandeau d'outils sur aplat de couleur (rempli par script.js) ===== -->
@@ -385,10 +413,10 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- projets.js doit être chargé AVANT script.js, qui utilise ses données -->
-  <script src="projets.js?v=20261230"></script>
-  <script src="script.js?v=20261230"></script>
+  <script src="projets.js?v=20261230b"></script>
+  <script src="script.js?v=20261230b"></script>
   <!-- Scène 3D de l'accueil (module : chargé à part, la page marche aussi sans) -->
-  <script type="module" src="scene3d.js?v=20261230"></script>
+  <script type="module" src="scene3d.js?v=20261230b"></script>
 
 </body>
 </html>
