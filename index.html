@@ -5,78 +5,118 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Issak Dirir · Portfolio BTS SIO SISR</title>
   <meta name="description" content="Portfolio d'Issak Dirir, technicien systèmes et réseaux en BTS SIO option SISR : parcours, réalisations, tableau de synthèse E5 et veille technologique.">
+  <meta name="theme-color" content="#0a0b0d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&family=JetBrains+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202c">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261230">
+  <!-- three.js (moteur 3D) est livré avec le site, dans vendor/ : aucune dépendance externe -->
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
 
-  <!-- Écran d'ouverture : un rideau indigo qui se lève au chargement -->
-  <div class="rideau" id="rideau" aria-hidden="true"><span>Issak Dirir</span></div>
-
-  <!-- ===== Barre de navigation ===== -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="logo" href="#haut">Issak Dirir</a>
-      <nav aria-label="Menu principal">
-        <a href="#parcours">Parcours</a>
-        <a href="#realisations">Réalisations</a>
-        <a href="#travaux">Autres travaux</a>
-        <a href="#synthese">Synthèse E5</a>
-        <a href="#veille">Veille</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="btn btn-primary nav-cta" href="#contact">Me contacter</a>
-    </div>
+  <!-- ===== Navigation : une pilule flottante ===== -->
+  <header class="nav" id="nav">
+    <a class="logo" href="#haut" aria-label="Retour en haut">ID<span>.</span></a>
+    <nav aria-label="Menu principal">
+      <a href="#parcours">Parcours</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#travaux">Travaux</a>
+      <a href="#synthese">Synthèse E5</a>
+      <a href="#veille">Veille</a>
+    </nav>
+    <a class="pill pill-signal" href="#contact">Me contacter</a>
   </header>
+
+  <!-- Points de navigation sur le côté droit -->
+  <nav class="points" id="points" aria-label="Sections">
+    <a href="#haut" data-cible="hero"><span>Accueil</span></a>
+    <a href="#parcours" data-cible="parcours"><span>Parcours</span></a>
+    <a href="#services" data-cible="services"><span>Domaines</span></a>
+    <a href="#realisations" data-cible="realisations"><span>Réalisations</span></a>
+    <a href="#travaux" data-cible="travaux"><span>Travaux</span></a>
+    <a href="#synthese" data-cible="synthese"><span>Synthèse E5</span></a>
+    <a href="#veille" data-cible="veille"><span>Veille</span></a>
+    <a href="#contact" data-cible="contact"><span>Contact</span></a>
+  </nav>
+
+  <!-- Écran de connexion : très court, on peut le passer en cliquant -->
+  <div class="connexion" id="connexion" aria-hidden="true">
+    <div class="cx-anneau"><i></i></div>
+    <p class="cx-ligne">ping issak-dirir.portfolio<span class="cx-ok"> · connecté</span></p>
+  </div>
 
   <main id="haut">
 
-    <!-- ===== Accueil ===== -->
-    <section class="container hero">
-      <div class="hero-text">
-        <p class="label">BTS SIO · option SISR · IPSSI Serris</p>
-        <h1>Technicien systèmes et réseaux, avec trois ans de terrain.</h1>
-        <p class="intro">Je suis Issak Dirir, apprenti en BTS SIO option SISR. Après deux ans de support chez ZETES France puis la maintenance d'infrastructures clients chez JILITI, je recherche un poste de technicien de proximité, de support ou de maintenance informatique.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#realisations">Voir mes réalisations</a>
-          <a class="btn btn-ghost" href="cv-issak-dirir.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a>
+    <!-- ===== Accueil : scène 3D épinglée, pilotée par le défilement =====
+         Le globe réseau (three.js, scene3d.js) s'anime pendant que l'on fait défiler :
+         1. le nom encadre le globe, 2. les trois domaines s'allument, 3. la présentation arrive. -->
+    <section class="hero" id="hero">
+      <div class="hero-pin">
+        <canvas id="scene" aria-label="Globe réseau en 3D : des équipements reliés par des câbles, sur lesquels circulent des paquets de données"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="etape etape-nom" data-etape="0">
+          <p class="kicker">Portfolio · BTS SIO option SISR</p>
+          <h1 class="nom"><span>Issak</span><span>Dirir</span></h1>
+          <p class="sous-nom">Technicien systèmes et réseaux</p>
+        </div>
+
+        <div class="etape etape-domaines" data-etape="1" aria-hidden="true">
+          <ul class="domaines-3d">
+            <li><b>01</b>Réseaux</li>
+            <li><b>02</b>Systèmes</li>
+            <li><b>03</b>Sécurité</li>
+          </ul>
+        </div>
+
+        <div class="etape etape-intro" data-etape="2">
+          <p class="kicker">IPSSI Serris · en alternance</p>
+          <h2 class="intro-titre">Trois ans de terrain,<br>de l'appel à la clôture.</h2>
+          <p class="intro">Je suis Issak Dirir, apprenti en BTS SIO option SISR. Après deux ans de support chez ZETES France puis la maintenance d'infrastructures clients chez JILITI, je recherche un poste de technicien de proximité, de support ou de maintenance informatique.</p>
+          <div class="actions">
+            <a class="pill pill-signal" href="#realisations">Voir mes réalisations</a>
+            <a class="pill pill-ligne" href="cv-issak-dirir.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a>
+          </div>
+        </div>
+
+        <div class="hero-bas" aria-hidden="true">
+          <span class="indice">Faites défiler</span>
+          <span class="jauge"><i id="jauge"></i></span>
         </div>
       </div>
-      <!-- Scène 3D : globe réseau (script.js) derrière une carte de profil qui s'incline vers la souris.
-           Le globe peut être attrapé et lancé à la souris ou au doigt. -->
-      <figure class="portrait-zone" id="globe">
-        <canvas class="globe-arriere" aria-hidden="true"></canvas>
-        <div class="profil">
-          <div class="profil-photo"><img src="photo-issak.jpg" width="300" height="300" alt="Photo d'Issak Dirir"></div>
-          <figcaption class="profil-texte">
-            <b>Issak Dirir</b>
-            <span>Technicien systèmes et réseaux</span>
-            <span class="dispo"><i aria-hidden="true"></i>Disponible · Torcy (77)</span>
-          </figcaption>
-        </div>
-      </figure>
     </section>
 
-    <!-- Chiffres clés : "6" et "6/6" sont calculés par script.js à partir de projets.js -->
-    <section class="container stats" aria-label="Chiffres clés">
+    <!-- ===== Chiffres clés ("6" et "6/6" calculés par script.js depuis projets.js) ===== -->
+    <section class="stats wrap" aria-label="Chiffres clés">
       <div><strong>3 ans</strong><span>d'expérience en alternance</span></div>
       <div><strong>2</strong><span>entreprises : ZETES France, JILITI</span></div>
       <div><strong id="nb-projets">6</strong><span>réalisations documentées</span></div>
       <div><strong id="nb-competences">6/6</strong><span>compétences du bloc 1 couvertes</span></div>
     </section>
 
-    <!-- Bandeau d'outils qui défile en continu (rempli par script.js) -->
+    <!-- ===== Bandeau d'outils sur aplat de couleur (rempli par script.js) ===== -->
     <div class="bandeau" aria-label="Outils et technologies utilisés">
       <div class="bandeau-piste" id="bandeau"></div>
     </div>
 
     <!-- ===== Parcours ===== -->
-    <section class="container section" id="parcours">
-      <p class="label">Parcours</p>
-      <h2>Formation et expérience</h2>
-      <ol class="ledger">
+    <section class="section wrap" id="parcours">
+      <div class="tete">
+        <p class="kicker">01 — Parcours</p>
+        <h2 class="titre">Formation<br>et expérience</h2>
+      </div>
+      <div class="parcours-grille">
+        <figure class="profil" id="profil">
+          <div class="profil-photo"><img src="photo-issak.jpg" width="300" height="300" alt="Photo d'Issak Dirir" loading="lazy"></div>
+          <figcaption>
+            <b>Issak Dirir</b>
+            <span>Technicien systèmes et réseaux</span>
+            <span class="dispo"><i aria-hidden="true"></i>Disponible · Torcy (77)</span>
+          </figcaption>
+        </figure>
+        <div>
+          <ol class="ledger">
         <li>
           <span class="date">2025 – 2027</span>
           <div>
@@ -119,42 +159,81 @@
           </div>
         </li>
       </ol>
+        </div>
+      </div>
 
-      <div class="domaines">
-        <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="3" width="8" height="6" rx="1"/><rect x="3" y="23" width="8" height="6" rx="1"/><rect x="21" y="23" width="8" height="6" rx="1"/><path d="M16 9v10M7 23v-4h18v4"/></svg>
-          <h3>Réseaux</h3>
-          <p>VLAN, routage OSPF, redondance HSRP, NAT et adressage IP sur équipements Cisco.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="8" rx="1"/><rect x="5" y="15" width="22" height="8" rx="1"/><path d="M9 8h1M9 19h1M14 8h8M14 19h8M12 28h8M16 23v5"/></svg>
-          <h3>Systèmes</h3>
-          <p>Windows Server, Active Directory, Linux, virtualisation et sauvegardes.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.3 11.6 10 14 5.7-2.4 10-7.5 10-14V7z"/><path d="m11.5 16 3 3 6-6.5"/></svg>
-          <h3>Sécurité</h3>
-          <p>Pare-feu, VPN, gestion des droits et supervision des équipements.</p>
-        </article>
+    </section>
+
+
+    <!-- ===== Services : liste géante épinglée, le domaine actif change au défilement ===== -->
+    <section class="services" id="services">
+      <div class="services-pin wrap">
+        <p class="kicker">Ce que je peux faire pour vous</p>
+        <div class="services-grille">
+          <ol class="services-liste" id="services-liste">
+            <li class="active">
+              <span class="srv-nom">Réseaux</span>
+              <p>VLAN, routage OSPF, redondance HSRP, NAT et adressage IP sur équipements Cisco.</p>
+            </li>
+            <li>
+              <span class="srv-nom">Systèmes</span>
+              <p>Windows Server, Active Directory, Linux, virtualisation et sauvegardes.</p>
+            </li>
+            <li>
+              <span class="srv-nom">Sécurité</span>
+              <p>Pare-feu, VPN, gestion des droits et supervision des équipements.</p>
+            </li>
+          </ol>
+          <div class="services-visuel" aria-hidden="true">
+            <div class="halo"></div>
+            <!-- Réseaux : une topologie, les paquets circulent sur les câbles -->
+            <svg class="srv-svg active" viewBox="0 0 200 200">
+              <g class="cables"><path d="M100 60 L50 130 M100 60 L100 140 M100 60 L150 130 M50 130 L100 140 L150 130"/></g>
+              <g class="flux"><path d="M100 60 L50 130 M100 60 L100 140 M100 60 L150 130 M50 130 L100 140 L150 130"/></g>
+              <rect x="80" y="44" width="40" height="28" rx="6" class="eq"/><circle cx="92" cy="58" r="2.5" class="led"/><circle cx="100" cy="58" r="2.5" class="led l2"/><circle cx="108" cy="58" r="2.5" class="led l3"/>
+              <rect x="32" y="120" width="36" height="22" rx="5" class="eq"/><rect x="82" y="130" width="36" height="22" rx="5" class="eq"/><rect x="132" y="120" width="36" height="22" rx="5" class="eq"/>
+            </svg>
+            <!-- Systèmes : une baie de serveurs aux voyants qui clignotent -->
+            <svg class="srv-svg" viewBox="0 0 200 200">
+              <rect x="56" y="36" width="88" height="128" rx="8" class="baie"/>
+              <g class="serveur"><rect x="66" y="48" width="68" height="22" rx="4" class="eq"/><circle cx="76" cy="59" r="2.5" class="led"/><path d="M90 59h34" class="fente"/></g>
+              <g class="serveur"><rect x="66" y="78" width="68" height="22" rx="4" class="eq"/><circle cx="76" cy="89" r="2.5" class="led l2"/><path d="M90 89h34" class="fente"/></g>
+              <g class="serveur"><rect x="66" y="108" width="68" height="22" rx="4" class="eq"/><circle cx="76" cy="119" r="2.5" class="led l3"/><path d="M90 119h34" class="fente"/></g>
+              <path d="M70 146h60" class="fente"/>
+            </svg>
+            <!-- Sécurité : un bouclier et un anneau qui tourne -->
+            <svg class="srv-svg" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="74" class="anneau"/>
+              <path d="M100 48 62 62v32c0 26 16 46 38 56 22-10 38-30 38-56V62z" class="eq"/>
+              <path d="m84 100 11 11 22-24" class="coche-svg"/>
+            </svg>
+          </div>
+        </div>
+        <div class="services-points" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
       </div>
     </section>
 
-    <!-- ===== Réalisations (cartes générées par script.js) ===== -->
-    <section class="container section" id="realisations">
-      <p class="label">Réalisations</p>
-      <h2>Situations professionnelles</h2>
-      <p class="sous-titre">Cliquez sur une réalisation pour voir le contexte, la démarche, les outils et les documents.</p>
+    <!-- ===== Réalisations (lignes générées par script.js) ===== -->
+    <section class="section wrap" id="realisations">
+      <div class="tete">
+        <p class="kicker">02 — Réalisations</p>
+        <h2 class="titre">Situations<br>professionnelles</h2>
+        <p class="sous-titre">Cliquez sur une réalisation pour voir le contexte, la démarche, les outils et les documents.</p>
+      </div>
       <div class="filtres" id="filtres" role="group" aria-label="Filtrer par compétence"></div>
       <div class="grille" id="grille"></div>
       <noscript><p>Activez JavaScript pour afficher les réalisations.</p></noscript>
     </section>
 
     <!-- ===== Autres travaux (comptes rendus de TP) ===== -->
-    <section class="container section" id="travaux">
-      <p class="label">Autres travaux</p>
-      <h2>Comptes rendus de TP</h2>
-      <p class="sous-titre">D'autres travaux pratiques réalisés en formation, chacun documenté par un compte rendu complet : démarche, configurations, tests et problèmes rencontrés.</p>
-      <div class="travaux">
+    <section class="section wrap" id="travaux">
+      <div class="tete">
+        <p class="kicker">03 — Autres travaux</p>
+        <h2 class="titre">Comptes rendus<br>de TP</h2>
+        <p class="sous-titre">D'autres travaux pratiques réalisés en formation, chacun documenté par un compte rendu complet : démarche, configurations, tests et problèmes rencontrés.</p>
+      </div>
+      <div class="carrousel-barre"><span class="compteur" id="compteur">1 / 4</span><button class="rond" id="prec" type="button" aria-label="Travail précédent">←</button><button class="rond" id="suiv" type="button" aria-label="Travail suivant">→</button></div>
+      <div class="travaux" id="travaux-piste">
         <a class="travail" href="CR_TP_DATACLOUD_Services.pdf" target="_blank" rel="noopener">
           <span class="date">Déc. 2026 · Packet Tracer</span>
           <h3>DATACLOUD SERVICES : réseau segmenté et sécurisé</h3>
@@ -180,27 +259,35 @@
           <span class="lien">Compte rendu (PDF, 28 pages) ›</span>
         </a>
       </div>
+
     </section>
 
-    <!-- ===== Tableau de synthèse E5 (généré par script.js) ===== -->
-    <section class="container section" id="synthese">
-      <p class="label">Épreuve E5</p>
-      <h2>Tableau de synthèse</h2>
-      <p class="sous-titre">Compétences du bloc 1, « Support et mise à disposition de services informatiques », mobilisées dans chaque réalisation.</p>
-      <div class="table-scroll">
-        <table id="tableau"></table>
-      </div>
-      <dl class="legende" id="legende"></dl>
-      <div class="actions">
-        <a class="btn btn-ghost" href="tableau-synthese-E5.xlsx" download>Télécharger le tableau (Excel)</a>
+    <!-- ===== Tableau de synthèse E5, sur fond clair ===== -->
+    <section class="section-claire" id="synthese">
+      <div class="section wrap">
+        <div class="tete">
+          <p class="kicker">04 — Épreuve E5</p>
+          <h2 class="titre">Tableau<br>de synthèse</h2>
+          <p class="sous-titre">Compétences du bloc 1, « Support et mise à disposition de services informatiques », mobilisées dans chaque réalisation.</p>
+        </div>
+        <div class="cubes" id="cubes" aria-label="Nombre de réalisations par compétence"></div>
+        <div class="table-scroll">
+          <table id="tableau"></table>
+        </div>
+        <dl class="legende" id="legende"></dl>
+        <div class="actions">
+          <a class="pill pill-encre" href="tableau-synthese-E5.xlsx" download>Télécharger le tableau (Excel)</a>
+        </div>
       </div>
     </section>
 
     <!-- ===== Veille technologique ===== -->
-    <section class="container section" id="veille">
-      <p class="label">Veille technologique</p>
-      <h2>Les passkeys et la fin des mots de passe</h2>
-      <p class="sous-titre">Sujet suivi depuis septembre 2025. J'étudie l'adoption des passkeys (norme FIDO2 / WebAuthn) et ce qu'elles changent pour la sécurité des comptes dans les organisations.</p>
+    <section class="section wrap" id="veille">
+      <div class="tete">
+        <p class="kicker">05 — Veille technologique</p>
+        <h2 class="titre">Les passkeys et la fin<br>des mots de passe</h2>
+        <p class="sous-titre">Sujet suivi depuis septembre 2025. J'étudie l'adoption des passkeys (norme FIDO2 / WebAuthn) et ce qu'elles changent pour la sécurité des comptes dans les organisations.</p>
+      </div>
       <dl class="sources">
         <div><dt>Sources</dt><dd>FIDO Alliance, Microsoft, BleepingComputer, Help Net Security, CERT-FR, Centre canadien pour la cybersécurité</dd></div>
         <div><dt>Outils</dt><dd>Feedly, alertes Google</dd></div>
@@ -263,22 +350,26 @@
       </div>
     </section>
 
+
     <!-- ===== Contact ===== -->
-    <section class="container section" id="contact">
-      <p class="label">Contact</p>
-      <h2>Travaillons ensemble</h2>
-      <p class="sous-titre">Vous recherchez un technicien de proximité, de support ou de maintenance informatique ? Je serais ravi d'échanger avec vous.</p>
-      <div class="lignes">
-        <div class="ligne"><span>E-mail</span><span><code id="email">issak.dirir@yahoo.com</code> <button class="btn btn-ghost btn-petit" id="copier" type="button">Copier</button></span></div>
-        <div class="ligne"><span>GitHub</span><a href="https://github.com/iskk75" target="_blank" rel="noopener">github.com/iskk75 ›</a></div>
-        <div class="ligne"><span>LinkedIn</span><a href="https://www.linkedin.com/in/issak-dirir-14297b2a4" target="_blank" rel="noopener">linkedin.com/in/issak-dirir ›</a></div>
-        <div class="ligne"><span>Ville</span><span>Torcy (77), Île-de-France</span></div>
+    <section class="contact" id="contact">
+      <div class="arche-neon" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker">06 — Contact</p>
+        <h2 class="geant">Travaillons<br><span>ensemble</span></h2>
+        <p class="sous-titre">Vous recherchez un technicien de proximité, de support ou de maintenance informatique ? Je serais ravi d'échanger avec vous.</p>
+        <div class="lignes">
+          <div class="ligne"><span>E-mail</span><span><code id="email">issak.dirir@yahoo.com</code> <button class="pill pill-ligne pill-petit" id="copier" type="button">Copier</button></span></div>
+          <div class="ligne"><span>GitHub</span><a href="https://github.com/iskk75" target="_blank" rel="noopener">github.com/iskk75 <i>↗</i></a></div>
+          <div class="ligne"><span>LinkedIn</span><a href="https://www.linkedin.com/in/issak-dirir-14297b2a4" target="_blank" rel="noopener">linkedin.com/in/issak-dirir <i>↗</i></a></div>
+          <div class="ligne"><span>Ville</span><span>Torcy (77), Île-de-France</span></div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="pied">
-    <div class="container pied-inner">
+    <div class="wrap pied-inner">
       <span>© 2026 Issak Dirir · Portfolio BTS SIO option SISR</span>
       <span>Hébergé sur GitHub Pages</span>
     </div>
@@ -294,8 +385,10 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- projets.js doit être chargé AVANT script.js, qui utilise ses données -->
-  <script src="projets.js?v=20261202c"></script>
-  <script src="script.js?v=20261202c"></script>
+  <script src="projets.js?v=20261230"></script>
+  <script src="script.js?v=20261230"></script>
+  <!-- Scène 3D de l'accueil (module : chargé à part, la page marche aussi sans) -->
+  <script type="module" src="scene3d.js?v=20261230"></script>
 
 </body>
 </html>
