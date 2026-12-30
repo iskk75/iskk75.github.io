@@ -8,6 +8,7 @@
    Champs facultatifs :
    - missions   : liste simple, affichée sous le titre « Missions »
    - details    : rubriques libres, chacune { titre, texte } ou { titre, liste }
+   - image      : visuel de la carte et de la fiche (dossier img/), avec imageAlt
    - documents  : fichiers liés, chacun { label, href, telecharger: true/false }
                   (les PDF s'ouvrent dans la visionneuse document.html,
                    les fichiers avec telecharger: true se téléchargent)
@@ -28,6 +29,8 @@ const COMPETENCES = {
 const PROJETS = [
   {
     ref: "RP-01",
+    image: "img/rp-01.jpg",
+    imageAlt: "Terminaux mobiles Android alignés sur leur station de charge, prêts à être configurés",
     titre: "Déploiement de terminaux mobiles par MDM",
     cadre: "Alternance",
     lieu: "ZETES France, Antony",
@@ -68,6 +71,8 @@ const PROJETS = [
   },
   {
     ref: "RP-02",
+    image: "img/rp-02.svg",
+    imageAlt: "Schéma du domaine issak.local : trois unités d'organisation et leurs utilisateurs",
     titre: "Infrastructure Active Directory",
     cadre: "Formation",
     lieu: "IPSSI, Serris",
@@ -101,6 +106,8 @@ const PROJETS = [
   },
   {
     ref: "RP-03",
+    image: "img/rp-03.svg",
+    imageAlt: "Topologie réseau : RtA actif et RtA-bis en secours derrière l'adresse virtuelle HSRP, reliés à la zone OSPF",
     titre: "Routage inter-VLAN, OSPF et haute disponibilité HSRP",
     cadre: "Formation",
     lieu: "IPSSI, Serris",
@@ -143,6 +150,8 @@ const PROJETS = [
   },
   {
     ref: "RP-04",
+    image: "img/rp-04.svg",
+    imageAlt: "Illustration d'une baie serveur dans laquelle un serveur est en cours d'installation",
     titre: "Installation de serveurs en datacenter",
     cadre: "Alternance",
     lieu: "JILITI, Rungis",
@@ -162,6 +171,8 @@ const PROJETS = [
   },
   {
     ref: "RP-05",
+    image: "img/rp-05.jpg",
+    imageAlt: "Logo de GLPI, le logiciel libre de gestion de parc et d'assistance",
     titre: "Gestion de parc avec GLPI et Active Directory",
     cadre: "Formation",
     lieu: "IPSSI, Serris",
@@ -202,6 +213,8 @@ const PROJETS = [
   },
   {
     ref: "RP-06",
+    image: "img/rp-06.svg",
+    imageAlt: "Fenêtre de navigateur affichant le portfolio et son globe réseau en 3D",
     titre: "Portfolio professionnel",
     cadre: "Projet personnel",
     lieu: "GitHub Pages",

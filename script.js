@@ -26,25 +26,35 @@ function lienDocument(doc) {
 const pageProjet = p => "projet.html?ref=" + encodeURIComponent(p.ref);
 
 /* ---------- 2a. Liste des réalisations (realisations.html) ---------- */
+// Une carte illustrée par réalisation. Le visuel porte un nom de transition
+// (view-transition-name) : en ouvrant la fiche, il « vole » jusqu'à sa place.
+const nomVisuel = p => "visuel-" + p.ref.toLowerCase();
 const grille = $("grille");
 if (grille) {
+  grille.className = "projets";
   PROJETS.forEach(function (projet, i) {
     const carte = document.createElement("a");
     carte.href = pageProjet(projet);
-    carte.className = "carte reveal";
-    carte.style.setProperty("--n", i % 6);        // décalage de l'animation d'apparition
+    carte.className = "projet reveal";
+    carte.style.setProperty("--n", i % 3);        // décalage de l'animation d'apparition
+    carte.style.viewTransitionName = "carte-" + projet.ref.toLowerCase();
     carte.dataset.competences = projet.competences.join(" ");
-    // Une ligne par réalisation : numéro, titre + résumé, cadre + compétences, flèche
     carte.innerHTML =
-      '<span class="num">' + projet.ref.replace("RP-", "") + "</span>" +
-      '<span class="corps"><h3>' + projet.titre + "</h3><p>" + projet.resume + "</p></span>" +
-      '<span class="meta"><span class="cadre-ligne">' + projet.cadre + " — " + projet.lieu + "</span>" +
-      '<span class="tags">' + projet.competences.map(c => '<span class="tag">' + c + "</span>").join("") + "</span></span>" +
+      '<div class="projet-visuel" style="view-transition-name:' + nomVisuel(projet) + '">' +
+        (projet.image ? '<img src="' + projet.image + '" alt="' + (projet.imageAlt || "") + '" loading="' + (i < 3 ? "eager" : "lazy") + '" decoding="async">' : "") +
+        '<span class="projet-ref">' + projet.ref + "</span>" +
+      "</div>" +
+      '<div class="projet-texte">' +
+        '<p class="projet-cadre">' + projet.cadre + " · " + projet.lieu + "</p>" +
+        "<h3>" + projet.titre + "</h3>" +
+        "<p>" + projet.resume + "</p>" +
+        '<div class="tags">' + projet.competences.map(c => '<span class="tag">' + c + "</span>").join("") + "</div>" +
+      "</div>" +
       '<span class="fleche" aria-hidden="true">→</span>';
     grille.appendChild(carte);
   });
 
-  /* Filtres par compétence */
+  /* Filtres par compétence : les cartes se réorganisent en douceur (View Transitions) */
   const filtres = $("filtres");
   ["Toutes"].concat(codes).forEach(function (nom) {
     const bouton = document.createElement("button");
@@ -52,11 +62,16 @@ if (grille) {
     bouton.textContent = nom;
     bouton.setAttribute("aria-pressed", nom === "Toutes");
     bouton.addEventListener("click", function () {
-      filtres.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === bouton));
-      grille.querySelectorAll(".carte").forEach(function (carte) {
-        const garde = nom === "Toutes" || carte.dataset.competences.includes(nom);
-        carte.classList.toggle("estompee", !garde);
-      });
+      const appliquer = function () {
+        filtres.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === bouton));
+        grille.classList.toggle("filtre", nom !== "Toutes");
+        grille.querySelectorAll(".projet").forEach(function (carte) {
+          carte.hidden = !(nom === "Toutes" || carte.dataset.competences.includes(nom));
+          carte.classList.add("visible");
+        });
+      };
+      if (document.startViewTransition && !moinsAnimations) document.startViewTransition(appliquer);
+      else appliquer();
     });
     filtres.appendChild(bouton);
   });
@@ -78,7 +93,7 @@ if (fiche) {
     const docs = p.documents || [];
     const presentation = docs.find(d => /\.pdf$/i.test(d.href) && !d.telecharger);
     let html =
-      '<header class="fiche-tete">' +
+      '<header class="fiche-tete' + (p.image ? " avec-visuel" : "") + '"><div class="fiche-hero-texte">' +
       '<p class="kicker">' + p.ref + " · " + p.cadre + "</p>" +
       '<h1 class="fiche-titre">' + p.titre + "</h1>" +
       '<p class="cadre">' + p.lieu + (p.periode ? " · " + p.periode : "") + "</p>" +
@@ -90,18 +105,34 @@ if (fiche) {
         return '<a class="' + classe + '" href="' + l.href + '"' + l.attr + ">" + doc.label + "</a>";
       }).join("") + "</div>";
     }
+    html += "</div>";
+    if (p.image) {
+      html += '<figure class="fiche-visuel" id="fiche-visuel"><div class="fiche-visuel-cadre" style="view-transition-name:' + nomVisuel(p) + '">' +
+        '<img src="' + p.image + '" alt="' + (p.imageAlt || "") + '"></div></figure>';
+    }
     html += "</header>";
 
-    html += '<div class="fiche-grille"><div class="fiche-corps">';
-    html += "<h2>Contexte</h2><p>" + p.contexte + "</p>";
-    if (p.missions) html += "<h2>Missions</h2>" + liste(p.missions);
-    (p.details || []).forEach(function (d) {
-      html += "<h2>" + d.titre + "</h2>" + (d.liste ? liste(d.liste) : "<p>" + d.texte + "</p>");
+    // Repères rapides : outils et compétences, en bande sous l'en-tête
+    html += '<div class="fiche-reperes">' +
+      '<div><h2>Compétences E5</h2><ul class="comp-liste">' + p.competences.map(c => "<li><b>" + c + "</b>" + COMPETENCES[c] + "</li>").join("") + "</ul></div>" +
+      '<div><h2>Outils</h2><div class="tags">' + p.outils.map(o => '<span class="tag">' + o + "</span>").join("") + "</div></div>" +
+      "</div>";
+
+    // Le corps : une carte par rubrique
+    // Les longues listes prennent toute la largeur ; les autres rubriques vont par deux,
+    // et une rubrique restée seule sur sa ligne s'élargit (pas de trou dans la grille).
+    const blocs = [{ titre: "Contexte", texte: p.contexte, large: true }];
+    if (p.missions) blocs.push({ titre: "Missions", liste: p.missions });
+    (p.details || []).forEach(d => blocs.push(Object.assign({}, d)));
+    blocs.forEach(b => { if (b.liste && b.liste.length > 4) b.large = true; });
+    let seuls = [];
+    blocs.concat([{ large: true }]).forEach(function (b) {
+      if (b.large) { if (seuls.length % 2) seuls[seuls.length - 1].large = true; seuls = []; }
+      else seuls.push(b);
     });
-    html += '</div><aside class="fiche-cote">' +
-      '<h2>Outils</h2><div class="tags">' + p.outils.map(o => '<span class="tag">' + o + "</span>").join("") + "</div>" +
-      '<h2>Compétences E5</h2><ul class="comp-liste">' + p.competences.map(c => "<li><b>" + c + "</b>" + COMPETENCES[c] + "</li>").join("") + "</ul>" +
-      "</aside></div>";
+    html += '<div class="fiche-blocs">' + blocs.map(b =>
+      '<section class="bloc' + (b.large ? " bloc-large" : "") + '"><h2>' + b.titre + "</h2>" + (b.liste ? liste(b.liste) : "<p>" + b.texte + "</p>") + "</section>"
+    ).join("") + "</div>";
 
     if (presentation) {
       html += '<section class="fiche-presentation"><h2>Présentation</h2>' +
@@ -110,13 +141,31 @@ if (fiche) {
     }
     fiche.innerHTML = html;
 
-    // Réalisations précédente et suivante
+    // Réalisations précédente et suivante, avec leur visuel
     const prec = PROJETS[(i - 1 + PROJETS.length) % PROJETS.length];
     const suiv = PROJETS[(i + 1) % PROJETS.length];
-    $("voisins").innerHTML =
-      '<a class="suite-prec" href="' + pageProjet(prec) + '"><span>← ' + prec.ref + "</span><b>" + prec.titre + "</b></a>" +
-      '<a class="suite-suiv" href="' + pageProjet(suiv) + '"><span>' + suiv.ref + " →</span><b>" + suiv.titre + "</b></a>";
+    const voisin = (q, classe, etiquette) => '<a class="' + classe + '" href="' + pageProjet(q) + '">' +
+      (q.image ? '<img src="' + q.image + '" alt="" loading="lazy">' : "") +
+      "<span>" + etiquette + "</span><b>" + q.titre + "</b></a>";
+    $("voisins").innerHTML = voisin(prec, "suite-prec", "← " + prec.ref) + voisin(suiv, "suite-suiv", suiv.ref + " →");
   }
+}
+
+/* ---------- 2c. Effet 3D : la carte s'incline vers la souris, le visuel suit en parallaxe ---------- */
+if (!moinsAnimations && matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".projet, .fiche-visuel").forEach(function (el) {
+    el.addEventListener("pointermove", function (e) {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+      el.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+    el.addEventListener("pointerleave", function () {
+      el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg");
+    });
+  });
 }
 
 /* ---------- 3a. Tableau de synthèse E5 (synthese.html) ---------- */
