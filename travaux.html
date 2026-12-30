@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autres travaux · Issak Dirir</title>
+  <meta name="description" content="Comptes rendus de TP réalisés en BTS SIO SISR.">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261230m">
+</head>
+<body class="sous" data-page="travaux">
+
+  <!-- ===== Navigation (identique sur toutes les pages) ===== -->
+  <header class="nav" id="nav">
+    <a class="logo" href="index.html" aria-label="Accueil">ID<span>.</span></a>
+    <nav id="menu" aria-label="Menu principal">
+      <a class="mobile-seul" href="index.html">Accueil</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="travaux.html" class="actif" aria-current="page">Travaux</a>
+      <a href="synthese.html">Synthèse E5</a>
+      <a href="veille.html">Veille</a>
+      <a class="mobile-seul" href="contact.html">Contact</a>
+    </nav>
+    <a class="pill pill-signal" href="contact.html">Me contacter</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i></button>
+  </header>
+
+  <main id="haut">
+
+    <!-- ===== Autres travaux (comptes rendus de TP) ===== -->
+    <section class="section wrap" id="travaux">
+      <div class="tete">
+        <p class="kicker">03 — Autres travaux</p>
+        <h2 class="titre">Comptes rendus<br>de TP</h2>
+        <p class="sous-titre">D'autres travaux pratiques réalisés en formation, chacun documenté par un compte rendu complet : démarche, configurations, tests et problèmes rencontrés.</p>
+      </div>
+      <div class="carrousel-barre"><span class="compteur" id="compteur">1 / 4</span><button class="rond" id="prec" type="button" aria-label="Travail précédent">←</button><button class="rond" id="suiv" type="button" aria-label="Travail suivant">→</button></div>
+      <div class="travaux" id="travaux-piste">
+        <a class="travail" href="document.html?f=CR_TP_DATACLOUD_Services.pdf">
+          <span class="date">Déc. 2026 · Packet Tracer</span>
+          <h3>DATACLOUD SERVICES : réseau segmenté et sécurisé</h3>
+          <p>Cinq VLAN, routage inter-VLAN, DHCP, DNS et Web, sécurisation SSH, filtrage par ACL et redondance STP.</p>
+          <span class="lien">Compte rendu (PDF, 28 pages) ›</span>
+        </a>
+        <a class="travail" href="document.html?f=CR_TP_QoS_Cisco.pdf">
+          <span class="date">Nov. 2026 · Packet Tracer</span>
+          <h3>Qualité de service sur un routeur Cisco</h3>
+          <p>Classification du trafic et marquage DSCP avec la méthode MQC : un poste prioritaire, les flux FTP en priorité basse.</p>
+          <span class="lien">Compte rendu (PDF, 21 pages) ›</span>
+        </a>
+        <a class="travail" href="document.html?f=CR_TP_ACL_IPv4.pdf">
+          <span class="date">Nov. 2026 · Packet Tracer</span>
+          <h3>Listes de contrôle d'accès IPv4</h3>
+          <p>Réseau multisite sous OSPF et SSH, puis filtrage par ACL standard, nommées et étendues (ICMP, HTTP, HTTPS, FTP).</p>
+          <span class="lien">Compte rendu (PDF, 24 pages) ›</span>
+        </a>
+        <a class="travail" href="document.html?f=CR_TP_TrueNAS.pdf">
+          <span class="date">Nov. 2026 · VMware</span>
+          <h3>NAS TrueNAS CORE 13</h3>
+          <p>Volume RAID-Z, partages SMB avec droits, accès distant par VPN OpenVPN et snapshots planifiés.</p>
+          <span class="lien">Compte rendu (PDF, 28 pages) ›</span>
+        </a>
+      </div>
+
+    </section>
+
+    <!-- ===== Navigation entre les pages ===== -->
+    <nav class="suite wrap" aria-label="Pages voisines">
+      <a class="suite-prec" href="realisations.html"><span>← Précédent</span><b>Réalisations</b></a>
+      <a class="suite-suiv" href="synthese.html"><span>Suivant →</span><b>Synthèse E5</b></a>
+    </nav>
+  </main>
+
+  <footer class="pied">
+    <div class="wrap pied-inner">
+      <span>© 2026 Issak Dirir · Portfolio BTS SIO option SISR</span>
+      <span>Hébergé sur GitHub Pages</span>
+    </div>
+  </footer>
+
+  <!-- Message "Adresse copiée" -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- projets.js doit être chargé AVANT script.js, qui utilise ses données -->
+  <script src="projets.js?v=20261230m"></script>
+  <script src="script.js?v=20261230m"></script>
+
+</body>
+</html>

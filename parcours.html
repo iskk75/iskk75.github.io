@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcours · Issak Dirir</title>
+  <meta name="description" content="Formation et expérience d'Issak Dirir : BTS SIO SISR en alternance chez JILITI, deux ans de support chez ZETES France.">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261230m">
+</head>
+<body class="sous" data-page="parcours">
+
+  <!-- ===== Navigation (identique sur toutes les pages) ===== -->
+  <header class="nav" id="nav">
+    <a class="logo" href="index.html" aria-label="Accueil">ID<span>.</span></a>
+    <nav id="menu" aria-label="Menu principal">
+      <a class="mobile-seul" href="index.html">Accueil</a>
+      <a href="parcours.html" class="actif" aria-current="page">Parcours</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="travaux.html">Travaux</a>
+      <a href="synthese.html">Synthèse E5</a>
+      <a href="veille.html">Veille</a>
+      <a class="mobile-seul" href="contact.html">Contact</a>
+    </nav>
+    <a class="pill pill-signal" href="contact.html">Me contacter</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i></button>
+  </header>
+
+  <main id="haut">
+
+    <!-- ===== Parcours ===== -->
+    <section class="section wrap" id="parcours">
+      <div class="tete">
+        <p class="kicker">01 — Parcours</p>
+        <h2 class="titre">Formation<br>et expérience</h2>
+      </div>
+      <div class="parcours-grille">
+        <figure class="profil" id="profil">
+          <div class="profil-photo"><img src="photo-issak.jpg" width="300" height="300" alt="Photo d'Issak Dirir" loading="lazy"></div>
+          <figcaption>
+            <b>Issak Dirir</b>
+            <span>Technicien systèmes et réseaux</span>
+            <span class="dispo"><i aria-hidden="true"></i>Disponible · Torcy (77)</span>
+          </figcaption>
+        </figure>
+        <div>
+          <ol class="ledger">
+        <li>
+          <span class="date">2025 – 2027</span>
+          <div>
+            <h3>BTS SIO, option SISR <span class="tag">Formation</span></h3>
+            <p class="lieu">IPSSI, Serris · en alternance</p>
+            <p class="attestation"><a href="document.html?f=Certificat_scolarite_BTS_SIO_2025-2026.pdf">Certificat de scolarité 2025-2026 (PDF) ›</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="date">Depuis 2025</span>
+          <div>
+            <h3>Technicien IT, maintenance des infrastructures clients <span class="tag">Alternance</span></h3>
+            <p class="lieu">JILITI, Rungis</p>
+            <ul>
+              <li>Maintenance des systèmes et réseaux des clients</li>
+              <li>Contrôle des salles informatiques et des sauvegardes sur robot</li>
+              <li>Upgrades matériels : disques, mémoire, cartes</li>
+              <li>Interventions de l'appel à la clôture, suivies dans Salesforce</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="date">2 ans</span>
+          <div>
+            <h3>Technicien support helpdesk <span class="tag">Alternance</span></h3>
+            <p class="lieu">ZETES France, Antony</p>
+            <ul>
+              <li>Terminaux mobiles Honeywell et Zebra : préparation et mises à jour Android</li>
+              <li>Validation des configurations dans le MDM SOTI</li>
+              <li>Suivi du parc, étiquetage et traçabilité</li>
+              <li>Relation fournisseurs et support client de niveau 3</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="date">2023 – 2025</span>
+          <div>
+            <h3>Bac Pro Systèmes Numériques <span class="tag">Formation</span></h3>
+            <p class="lieu">CFA Utec, Emerainville · en alternance</p>
+          </div>
+        </li>
+      </ol>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== Navigation entre les pages ===== -->
+    <nav class="suite wrap" aria-label="Pages voisines">
+      <a class="suite-prec" href="index.html"><span>← Précédent</span><b>Accueil</b></a>
+      <a class="suite-suiv" href="realisations.html"><span>Suivant →</span><b>Réalisations</b></a>
+    </nav>
+  </main>
+
+  <footer class="pied">
+    <div class="wrap pied-inner">
+      <span>© 2026 Issak Dirir · Portfolio BTS SIO option SISR</span>
+      <span>Hébergé sur GitHub Pages</span>
+    </div>
+  </footer>
+
+  <!-- Message "Adresse copiée" -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- projets.js doit être chargé AVANT script.js, qui utilise ses données -->
+  <script src="projets.js?v=20261230m"></script>
+  <script src="script.js?v=20261230m"></script>
+
+</body>
+</html>

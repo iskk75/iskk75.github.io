@@ -695,3 +695,117 @@ dialog[open] #detail-contenu > * { animation: ouvre .6s var(--courbe) both; }
   .cube { opacity: 1; translate: none; }
   .seg i::after { transform: none; } .cases i { background: var(--signal); } .anneau-comp .plein { stroke-dashoffset: calc(326.7 * (1 - var(--ratio, 1))); }
 }
+
+/* =====================================================================
+   SITE EN PLUSIEURS PAGES
+   ===================================================================== */
+
+/* ---------- Menu : lien de la page en cours, bouton mobile ---------- */
+.nav nav a[aria-current="page"] { color: var(--encre); background: var(--graphite-2); }
+.burger {
+  display: none; width: 46px; height: 46px; flex: none; border-radius: 50%; border: 1px solid var(--trait);
+  background: var(--graphite); color: var(--encre); cursor: pointer; place-content: center; gap: 6px;
+}
+.burger i { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: rotate .4s var(--courbe), translate .4s var(--courbe); }
+.nav.ouvert .burger i:first-child { translate: 0 4px; rotate: 45deg; }
+.nav.ouvert .burger i:last-child { translate: 0 -4px; rotate: -45deg; }
+@media (max-width: 860px) {
+  .burger { display: grid; }
+  .nav .pill-signal { min-height: 46px; padding: 0 16px; font-size: 14px; }
+  .nav.ouvert { background: var(--graphite); border-color: var(--trait); }
+  .nav.ouvert nav {
+    display: flex; flex-direction: column; gap: 2px; position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+    padding: 8px; border-radius: 24px; border: 1px solid var(--trait); background: var(--graphite);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .5); animation: ouvre .45s var(--courbe);
+  }
+  .nav.ouvert nav a { padding: 16px 18px; font-size: 17px; color: var(--encre); }
+}
+@media (max-width: 420px) { .nav .pill-signal { display: none; } }
+
+/* ---------- Pages intérieures : place sous le menu fixe ---------- */
+body.sous main > .section:first-child { padding-top: clamp(130px, 13vw, 190px); }
+body.sous main > .section-claire:first-child { margin-top: 104px; }
+.page-contact main > .contact:first-child { border-top: 0; padding-top: clamp(130px, 13vw, 190px); }
+
+/* ---------- Accueil : les portes vers chaque page ---------- */
+.portes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.porte {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-height: 240px; padding: 28px;
+  border-radius: 20px; border: 1px solid var(--trait); background: var(--graphite);
+  transition: border-color .4s, translate .6s var(--courbe), opacity .9s var(--courbe);
+}
+.porte::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--signal) 22%, transparent), transparent 65%);
+}
+.porte::after {
+  content: "→"; position: absolute; top: 22px; right: 22px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--trait); transition: background .3s, color .3s, rotate .4s var(--courbe), border-color .3s;
+}
+.porte:hover { border-color: rgba(243, 241, 236, .3); translate: 0 -6px; }
+.porte:hover::before { opacity: 1; }
+.porte:hover::after { background: var(--signal); color: var(--nuit); border-color: var(--signal); rotate: -45deg; }
+.porte h3 { font: 800 clamp(34px, 3.4vw, 50px)/.95 var(--display); overflow-wrap: anywhere; font-stretch: 62%; text-transform: uppercase; margin-top: auto; }
+.porte p { color: var(--acier); font-size: 15px; max-width: 40ch; }
+.porte .date { color: var(--signal); }
+
+/* ---------- Pages voisines (bas de page) ---------- */
+.suite, .voisins { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: clamp(60px, 8vw, 110px); }
+.voisins { padding-bottom: 0; margin-top: clamp(56px, 7vw, 96px); }
+.suite a, .voisins a {
+  display: grid; gap: 8px; padding: 26px 28px; border-radius: 20px; border: 1px solid var(--trait); background: var(--graphite);
+  transition: border-color .3s, background .3s, color .3s, translate .5s var(--courbe), opacity .9s var(--courbe);
+}
+.suite a span, .voisins a span { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--acier); }
+.suite a b, .voisins a b { font: 800 clamp(26px, 3vw, 40px)/1 var(--display); font-stretch: 62%; text-transform: uppercase; }
+.voisins a b { font: 700 clamp(17px, 1.6vw, 21px)/1.25 var(--texte); text-transform: none; }
+.suite-suiv, .voisins .suite-suiv { text-align: right; }
+.suite a:hover, .voisins a:hover { border-color: var(--signal); }
+.suite a:hover span, .voisins a:hover span { color: var(--signal); }
+.section-claire + .suite { margin-top: clamp(60px, 8vw, 110px); }
+@media (max-width: 560px) { .suite, .voisins { grid-template-columns: 1fr; } .suite-suiv, .voisins .suite-suiv { text-align: left; } }
+
+/* ---------- Lien « retour » ---------- */
+.retour {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 36px; padding: 10px 16px; border-radius: 99px;
+  border: 1px solid var(--trait); font: 500 13px/1 var(--mono); color: var(--acier); transition: color .25s, border-color .25s;
+}
+.retour:hover { color: var(--encre); border-color: var(--encre); }
+.lien-signal { color: var(--signal); border-bottom: 1px solid currentColor; }
+
+/* ---------- Fiche d'une réalisation (projet.html) ---------- */
+.fiche-tete { padding-bottom: 40px; border-bottom: 1px solid var(--trait); }
+.fiche-titre { font: 800 clamp(52px, 8vw, 120px)/.9 var(--display); font-stretch: 62%; text-transform: uppercase; letter-spacing: -.005em; margin-top: 14px; max-width: 16ch; }
+.fiche .cadre { color: var(--acier); margin-top: 18px; font: 500 13px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.fiche-resume { font-size: clamp(18px, 1.6vw, 22px); color: #d8d5ce; max-width: 60ch; margin-top: 18px; }
+.fiche .documents { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.fiche-grille { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(32px, 5vw, 80px); padding-top: 12px; }
+.fiche h2 { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--signal); margin: 40px 0 14px; }
+.fiche-corps p { color: #c9c6bf; font-size: 16px; max-width: 72ch; }
+.fiche-corps ul { margin: 0; padding-left: 18px; color: #c9c6bf; max-width: 72ch; }
+.fiche-corps ul li { margin-bottom: 8px; }
+.fiche-corps ul li::marker { color: var(--signal); }
+.fiche-cote { align-self: start; position: sticky; top: 100px; }
+.fiche-cote .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.comp-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.comp-liste li { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; background: var(--graphite); border: 1px solid var(--trait); font-size: 14px; color: #c9c6bf; }
+.comp-liste b { font: 600 13px var(--mono); color: var(--signal); }
+.fiche-presentation { margin-top: clamp(48px, 6vw, 80px); }
+@media (max-width: 900px) { .fiche-grille { grid-template-columns: 1fr; } .fiche-cote { position: static; } }
+
+/* ---------- Visionneuse de PDF ---------- */
+.visionneuse { border-radius: 20px; overflow: hidden; border: 1px solid var(--trait); background: var(--graphite); }
+.visionneuse iframe { display: block; width: 100%; height: min(82svh, 900px); border: 0; background: #fff; }
+.doc-titre { font: 800 clamp(44px, 7vw, 100px)/.92 var(--display); font-stretch: 62%; text-transform: uppercase; margin: 14px 0 22px; max-width: 18ch; }
+.doc .actions { margin-bottom: 28px; }
+.doc-mobile { display: none; color: var(--acier); font-size: 15px; margin-top: 16px; }
+@media (pointer: coarse) and (max-width: 860px) {
+  .visionneuse { display: none; }
+  .doc-mobile { display: block; }
+}
+
+/* ---------- Synthèse : la ligne entière est un lien ---------- */
+tbody th a { color: inherit; }
+tbody th a:hover { color: #c2410c; }
+.nav nav a.mobile-seul { display: none; }
+@media (max-width: 860px) { .nav.ouvert nav a.mobile-seul { display: block; } }

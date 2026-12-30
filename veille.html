@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veille technologique · Issak Dirir</title>
+  <meta name="description" content="Veille technologique d'Issak Dirir : les passkeys et la fin des mots de passe.">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261230m">
+</head>
+<body class="sous" data-page="veille">
+
+  <!-- ===== Navigation (identique sur toutes les pages) ===== -->
+  <header class="nav" id="nav">
+    <a class="logo" href="index.html" aria-label="Accueil">ID<span>.</span></a>
+    <nav id="menu" aria-label="Menu principal">
+      <a class="mobile-seul" href="index.html">Accueil</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="travaux.html">Travaux</a>
+      <a href="synthese.html">Synthèse E5</a>
+      <a href="veille.html" class="actif" aria-current="page">Veille</a>
+      <a class="mobile-seul" href="contact.html">Contact</a>
+    </nav>
+    <a class="pill pill-signal" href="contact.html">Me contacter</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i></button>
+  </header>
+
+  <main id="haut">
+
+    <!-- ===== Veille technologique ===== -->
+    <section class="section wrap" id="veille">
+      <div class="tete">
+        <p class="kicker">05 — Veille technologique</p>
+        <h2 class="titre">Les passkeys et la fin<br>des mots de passe</h2>
+        <p class="sous-titre">Sujet suivi depuis septembre 2025. J'étudie l'adoption des passkeys (norme FIDO2 / WebAuthn) et ce qu'elles changent pour la sécurité des comptes dans les organisations.</p>
+      </div>
+      <dl class="sources">
+        <div><dt>Sources</dt><dd>FIDO Alliance, Microsoft, BleepingComputer, Help Net Security, CERT-FR, Centre canadien pour la cybersécurité</dd></div>
+        <div><dt>Outils</dt><dd>Feedly, alertes Google</dd></div>
+      </dl>
+
+      <h3 class="veille-titre">Fil de veille 2026</h3>
+      <ol class="fil">
+        <li>
+          <span class="date">26 janv. 2026</span>
+          <div>
+            <h4><a href="https://www.helpnetsecurity.com/2026/01/26/microsoft-auto-enable-entra-id-passkeys/">Entra ID active les profils de passkeys</a> <span class="source">Help Net Security</span></h4>
+            <p>À partir de mars 2026, Microsoft Entra ID active automatiquement les profils de passkeys et accepte les passkeys synchronisées, en plus des clés liées à un appareil.</p>
+            <p class="retiens"><b>Ce que j'en retiens :</b> l'administrateur doit choisir quels types de passkeys il autorise. Une clé physique ou liée au poste est plus sûre pour les comptes à privilèges ; une passkey synchronisée est plus pratique pour les utilisateurs.</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">7 mai 2026</span>
+          <div>
+            <h4><a href="https://fidoalliance.org/fido-alliance-reports-accelerating-global-passkey-adoption-on-world-passkey-day-2026/">State of Passkeys 2026</a> <span class="source">FIDO Alliance</span></h4>
+            <p>Pour la Journée mondiale des passkeys, la FIDO Alliance estime à 5 milliards le nombre de passkeys utilisées. 90 % des personnes interrogées connaissent les passkeys et 75 % en ont activé au moins une ; environ deux tiers des entreprises les déploient ou les testent pour leurs salariés.</p>
+            <p class="retiens"><b>Ce que j'en retiens :</b> le sujet n'est plus une expérimentation. Les utilisateurs que j'assiste au support en ont déjà sur leurs comptes personnels : il faut savoir les accompagner.</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">14 juil. 2026</span>
+          <div>
+            <h4><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-entra-id-gets-passkeys-default-authentication-starting-september/">Les passkeys deviennent la méthode par défaut d'Entra ID</a> <span class="source">BleepingComputer</span></h4>
+            <p>Depuis le 1<sup>er</sup> septembre 2026, les utilisateurs qui s'authentifient par SMS ou appel vocal sont invités à enregistrer une passkey. Les SMS et appels fournis par Microsoft seront retirés le 1<sup>er</sup> février 2027.</p>
+            <p class="retiens"><b>Ce que j'en retiens :</b> c'est l'annonce la plus concrète pour un technicien. Une entreprise sous Microsoft 365 doit préparer ses utilisateurs avant février 2027, sinon le support recevra de nombreux appels de comptes bloqués.</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">Oct. 2026</span>
+          <div>
+            <h4><a href="https://fidoalliance.org/passkey-index-2026/">Passkey Index 2026</a> <span class="source">FIDO Alliance</span></h4>
+            <p>Les passkeys passent « du déploiement à l'adoption » : elles ne sont plus seulement proposées, elles sont utilisées au quotidien. L'Alliance estime désormais leur nombre à 7 milliards.</p>
+            <p class="retiens"><b>Ce que j'en retiens :</b> l'étude note que certains sites proposent encore le mot de passe avant la passkey, ce qui freine son usage. La technique ne suffit pas : l'ordre des choix présentés à l'utilisateur compte aussi.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="veille-titre">Synthèse</h3>
+      <div class="accordeon">
+        <details open>
+          <summary>Fonctionnement des passkeys</summary>
+          <p>Une passkey est une paire de clés cryptographiques. La clé privée reste sur l'appareil de l'utilisateur et le service ne stocke que la clé publique. L'utilisateur se connecte avec son empreinte, son visage ou un code PIN.</p>
+        </details>
+        <details>
+          <summary>Apports en sécurité</summary>
+          <p>Plus de mot de passe à voler ou à réutiliser. La passkey est liée au nom de domaine du site, ce qui la rend inutilisable sur une page de phishing.</p>
+        </details>
+        <details>
+          <summary>Enjeux pour un administrateur</summary>
+          <p>Gestion des appareils perdus, compatibilité avec Active Directory et Entra ID, choix entre clés synchronisées ou clés physiques, accompagnement des utilisateurs.</p>
+        </details>
+        <details>
+          <summary>Ce que j'en retiens</summary>
+          <p>Les passkeys ne sont pas qu'un confort : elles suppriment la cause d'une grande partie des piratages de comptes, le mot de passe volé ou réutilisé. Ce qui m'a le plus marqué, c'est qu'une passkey est liée au nom de domaine du site : même un utilisateur qui clique sur un lien de phishing ne peut pas la donner à un faux site. L'année 2026 a fait passer le sujet de la théorie à la pratique, avec Microsoft qui en fait la méthode par défaut d'Entra ID et retire les SMS en février 2027. Pour un technicien systèmes et réseaux, le travail change : moins de réinitialisations de mots de passe au support, mais davantage de gestion des appareils (perte, remplacement, clé de secours) et d'accompagnement des utilisateurs. Dans mes TP Active Directory et GLPI, toute l'authentification reposait encore sur des mots de passe ; en entreprise, c'est ce que je ferais évoluer en premier, en commençant par les comptes administrateurs, les plus sensibles. La transition sera progressive : mots de passe et passkeys vont cohabiter longtemps, notamment pour les applications anciennes et les annuaires Active Directory locaux.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== Navigation entre les pages ===== -->
+    <nav class="suite wrap" aria-label="Pages voisines">
+      <a class="suite-prec" href="synthese.html"><span>← Précédent</span><b>Synthèse E5</b></a>
+      <a class="suite-suiv" href="contact.html"><span>Suivant →</span><b>Contact</b></a>
+    </nav>
+  </main>
+
+  <footer class="pied">
+    <div class="wrap pied-inner">
+      <span>© 2026 Issak Dirir · Portfolio BTS SIO option SISR</span>
+      <span>Hébergé sur GitHub Pages</span>
+    </div>
+  </footer>
+
+  <!-- Message "Adresse copiée" -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- projets.js doit être chargé AVANT script.js, qui utilise ses données -->
+  <script src="projets.js?v=20261230m"></script>
+  <script src="script.js?v=20261230m"></script>
+
+</body>
+</html>

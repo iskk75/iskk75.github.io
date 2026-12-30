@@ -1,143 +1,221 @@
 /* =====================================================================
-   script.js — Portfolio Issak Dirir
-   1. Génère les cartes des réalisations et le tableau E5 depuis projets.js
-   2. Gère les filtres, la fenêtre de détail et la copie de l'e-mail
-   3. Ajoute les animations : apparition au défilement, compteurs,
-      barre de progression, menu actif, effets de survol à la souris
+   script.js — Portfolio Issak Dirir (site en plusieurs pages)
+   Le même fichier sert toutes les pages : chaque bloc vérifie d'abord
+   que les éléments dont il a besoin existent sur la page affichée.
+   1. Liens vers les documents (visionneuse document.html)
+   2. Réalisations : liste, filtres, fiche d'une réalisation (projet.html)
+   3. Tableau de synthèse E5, chiffres clés
+   4. Visionneuse de PDF (document.html)
+   5. Menu mobile, copie de l'e-mail
+   6. Animations : apparition au défilement, compteurs, menu, survols…
+   (la scène 3D de l'accueil est dans scene3d.js)
    ===================================================================== */
 
 /* Respecte le réglage "réduire les animations" de l'ordinateur */
 const moinsAnimations = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* ---------- 1. Cartes des réalisations ---------- */
-const grille = document.getElementById("grille");
-
-PROJETS.forEach(function (projet, i) {
-  const carte = document.createElement("button");
-  carte.type = "button";
-  carte.className = "carte reveal";
-  carte.style.setProperty("--n", i % 6);        // décalage de l'animation d'apparition
-  carte.dataset.competences = projet.competences.join(" ");
-  // Une ligne par réalisation : numéro, titre + résumé, cadre + compétences, flèche
-  carte.innerHTML =
-    '<span class="num">' + projet.ref.replace("RP-", "") + "</span>" +
-    '<span class="corps"><h3>' + projet.titre + "</h3><p>" + projet.resume + "</p></span>" +
-    '<span class="meta"><span class="cadre-ligne">' + projet.cadre + " — " + projet.lieu + "</span>" +
-    '<span class="tags">' + projet.competences.map(c => '<span class="tag">' + c + "</span>").join("") + "</span></span>" +
-    '<span class="fleche" aria-hidden="true">→</span>';
-  carte.addEventListener("click", function () { ouvrirDetail(i); });
-  grille.appendChild(carte);
-});
-
-/* ---------- 2. Filtres par compétence ---------- */
-const filtres = document.getElementById("filtres");
-["Toutes"].concat(Object.keys(COMPETENCES)).forEach(function (nom) {
-  const bouton = document.createElement("button");
-  bouton.type = "button";
-  bouton.textContent = nom;
-  bouton.setAttribute("aria-pressed", nom === "Toutes");
-  bouton.addEventListener("click", function () {
-    filtres.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === bouton));
-    grille.querySelectorAll(".carte").forEach(function (carte) {
-      const garde = nom === "Toutes" || carte.dataset.competences.includes(nom);
-      carte.classList.toggle("estompee", !garde);
-    });
-  });
-  filtres.appendChild(bouton);
-});
-
-/* ---------- 3. Fenêtre de détail ---------- */
-const fenetre = document.getElementById("detail");
-const liste = items => "<ul>" + items.map(m => "<li>" + m + "</li>").join("") + "</ul>";
-
-function ouvrirDetail(i) {
-  const p = PROJETS[i];
-  let html =
-    '<span class="label">' + p.ref + "</span>" +
-    '<h3 id="detail-titre">' + p.titre + "</h3>" +
-    '<p class="cadre">' + p.cadre + " · " + p.lieu + (p.periode ? " · " + p.periode : "") + "</p>" +
-    "<h4>Contexte</h4><p>" + p.contexte + "</p>";
-  if (p.missions) html += "<h4>Missions</h4>" + liste(p.missions);
-  // Rubriques libres (Mon rôle, Démarche, Résultat…) : texte ou liste
-  (p.details || []).forEach(function (d) {
-    html += "<h4>" + d.titre + "</h4>" + (d.liste ? liste(d.liste) : "<p>" + d.texte + "</p>");
-  });
-  html +=
-    '<h4>Outils</h4><div class="tags">' + p.outils.map(o => '<span class="tag">' + o + "</span>").join("") + "</div>" +
-    '<h4>Compétences</h4><div class="tags">' + p.competences.map(c => '<span class="tag">' + c + " · " + COMPETENCES[c] + "</span>").join("") + "</div>";
-  // Documents liés (PDF, PowerPoint…)
-  if (p.documents && p.documents.length) {
-    html += '<div class="documents">' + p.documents.map(function (doc, k) {
-      const classe = k === 0 ? "pill pill-signal" : "pill pill-ligne";
-      const cible = doc.telecharger ? " download" : ' target="_blank" rel="noopener"';
-      return '<a class="' + classe + '" href="' + doc.href + '"' + cible + ">" + doc.label + "</a>";
-    }).join("") + "</div>";
-  }
-  document.getElementById("detail-contenu").innerHTML = html;
-  fenetre.showModal();   // la touche Échap ferme la fenêtre automatiquement
-  fenetre.scrollTop = 0;
-}
-fenetre.querySelector(".fermer").addEventListener("click", () => fenetre.close());
-fenetre.addEventListener("click", function (e) { if (e.target === fenetre) fenetre.close(); }); // clic en dehors
-
-/* ---------- 4. Tableau de synthèse E5 ---------- */
+const $ = id => document.getElementById(id);
 const codes = Object.keys(COMPETENCES);
-let html = "<thead><tr><th scope='col' style='text-align:left'>Réalisation</th>";
-codes.forEach(c => html += "<th scope='col'><b>" + c + "</b></th>");
-html += "</tr></thead><tbody>";
+const page = document.body.dataset.page;
 
-let n = 0;   // numéro de la coche, pour les faire apparaître l'une après l'autre
-PROJETS.forEach(function (p, i) {
-  html += "<tr data-i='" + i + "'><th scope='row'><small>" + p.ref + "</small>" + p.titre + "</th>";
-  codes.forEach(function (c) {
-    html += p.competences.includes(c)
-      ? "<td><span class='coche' style='--n:" + (n++) + "' aria-label='oui'>✓</span></td>"
-      : "<td class='vide'>–</td>";
+/* ---------- 1. Liens vers les documents ---------- */
+// Un PDF s'ouvre dans la visionneuse du site (même onglet), le reste se télécharge.
+function lienDocument(doc) {
+  if (doc.telecharger || !/\.pdf$/i.test(doc.href)) return { href: doc.href, attr: " download" };
+  return { href: "document.html?f=" + encodeURIComponent(doc.href), attr: "" };
+}
+const pageProjet = p => "projet.html?ref=" + encodeURIComponent(p.ref);
+
+/* ---------- 2a. Liste des réalisations (realisations.html) ---------- */
+const grille = $("grille");
+if (grille) {
+  PROJETS.forEach(function (projet, i) {
+    const carte = document.createElement("a");
+    carte.href = pageProjet(projet);
+    carte.className = "carte reveal";
+    carte.style.setProperty("--n", i % 6);        // décalage de l'animation d'apparition
+    carte.dataset.competences = projet.competences.join(" ");
+    // Une ligne par réalisation : numéro, titre + résumé, cadre + compétences, flèche
+    carte.innerHTML =
+      '<span class="num">' + projet.ref.replace("RP-", "") + "</span>" +
+      '<span class="corps"><h3>' + projet.titre + "</h3><p>" + projet.resume + "</p></span>" +
+      '<span class="meta"><span class="cadre-ligne">' + projet.cadre + " — " + projet.lieu + "</span>" +
+      '<span class="tags">' + projet.competences.map(c => '<span class="tag">' + c + "</span>").join("") + "</span></span>" +
+      '<span class="fleche" aria-hidden="true">→</span>';
+    grille.appendChild(carte);
   });
-  html += "</tr>";
-});
 
-// Ligne "Total" calculée automatiquement
-html += "</tbody><tfoot><tr><th>Total</th>";
-codes.forEach(c => html += "<td>" + PROJETS.filter(p => p.competences.includes(c)).length + "</td>");
-html += "</tr></tfoot>";
+  /* Filtres par compétence */
+  const filtres = $("filtres");
+  ["Toutes"].concat(codes).forEach(function (nom) {
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.textContent = nom;
+    bouton.setAttribute("aria-pressed", nom === "Toutes");
+    bouton.addEventListener("click", function () {
+      filtres.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === bouton));
+      grille.querySelectorAll(".carte").forEach(function (carte) {
+        const garde = nom === "Toutes" || carte.dataset.competences.includes(nom);
+        carte.classList.toggle("estompee", !garde);
+      });
+    });
+    filtres.appendChild(bouton);
+  });
+}
 
-const tableau = document.getElementById("tableau");
-tableau.innerHTML = html;
-tableau.querySelectorAll("tbody tr").forEach(tr => tr.addEventListener("click", () => ouvrirDetail(Number(tr.dataset.i))));
+/* ---------- 2b. Fiche d'une réalisation (projet.html?ref=RP-05) ---------- */
+const fiche = $("fiche-contenu");
+if (fiche) {
+  const ref = new URLSearchParams(location.search).get("ref");
+  let i = PROJETS.findIndex(p => p.ref === ref);
+  if (i < 0) {
+    fiche.innerHTML = '<h1 class="fiche-titre">Réalisation introuvable</h1><p class="sous-titre">Cette réalisation n\'existe pas. <a class="lien-signal" href="realisations.html">Voir toutes les réalisations</a></p>';
+  } else {
+    const p = PROJETS[i];
+    const liste = items => "<ul>" + items.map(m => "<li>" + m + "</li>").join("") + "</ul>";
+    document.title = p.ref + " · " + p.titre + " · Issak Dirir";
 
-document.getElementById("legende").innerHTML =
-  codes.map(c => "<div><dt>" + c + "</dt><dd>" + COMPETENCES[c] + "</dd></div>").join("");
+    // La présentation (premier PDF) s'affiche dans la page ; les autres documents en boutons
+    const docs = p.documents || [];
+    const presentation = docs.find(d => /\.pdf$/i.test(d.href) && !d.telecharger);
+    let html =
+      '<header class="fiche-tete">' +
+      '<p class="kicker">' + p.ref + " · " + p.cadre + "</p>" +
+      '<h1 class="fiche-titre">' + p.titre + "</h1>" +
+      '<p class="cadre">' + p.lieu + (p.periode ? " · " + p.periode : "") + "</p>" +
+      '<p class="fiche-resume">' + p.resume + "</p>";
+    if (docs.length) {
+      html += '<div class="documents">' + docs.map(function (doc, k) {
+        const l = lienDocument(doc);
+        const classe = k === 0 ? "pill pill-signal" : "pill pill-ligne";
+        return '<a class="' + classe + '" href="' + l.href + '"' + l.attr + ">" + doc.label + "</a>";
+      }).join("") + "</div>";
+    }
+    html += "</header>";
 
-/* Chiffres clés calculés depuis les données */
-const couvertes = codes.filter(c => PROJETS.some(p => p.competences.includes(c))).length;
-document.getElementById("nb-projets").textContent = PROJETS.length;
-document.getElementById("nb-competences").textContent = couvertes + "/" + codes.length;
-// Tuile "réalisations" : une case par réalisation ; tuile "compétences" : anneau rempli à la bonne proportion
-document.getElementById("cases").innerHTML = PROJETS.map((p, i) => '<i style="--i:' + i + '" title="' + p.ref + '"></i>').join("");
-document.getElementById("anneau-comp").style.setProperty("--ratio", couvertes / codes.length);
+    html += '<div class="fiche-grille"><div class="fiche-corps">';
+    html += "<h2>Contexte</h2><p>" + p.contexte + "</p>";
+    if (p.missions) html += "<h2>Missions</h2>" + liste(p.missions);
+    (p.details || []).forEach(function (d) {
+      html += "<h2>" + d.titre + "</h2>" + (d.liste ? liste(d.liste) : "<p>" + d.texte + "</p>");
+    });
+    html += '</div><aside class="fiche-cote">' +
+      '<h2>Outils</h2><div class="tags">' + p.outils.map(o => '<span class="tag">' + o + "</span>").join("") + "</div>" +
+      '<h2>Compétences E5</h2><ul class="comp-liste">' + p.competences.map(c => "<li><b>" + c + "</b>" + COMPETENCES[c] + "</li>").join("") + "</ul>" +
+      "</aside></div>";
 
-/* ---------- 5. Copier l'adresse e-mail ---------- */
-const toast = document.getElementById("toast");
+    if (presentation) {
+      html += '<section class="fiche-presentation"><h2>Présentation</h2>' +
+        '<div class="visionneuse"><iframe src="' + presentation.href + '#view=FitH" title="Présentation ' + p.ref + '" loading="lazy"></iframe></div>' +
+        '<p class="doc-mobile">Sur téléphone, ouvrez la présentation avec le bouton « ' + presentation.label + ' » plus haut.</p></section>';
+    }
+    fiche.innerHTML = html;
+
+    // Réalisations précédente et suivante
+    const prec = PROJETS[(i - 1 + PROJETS.length) % PROJETS.length];
+    const suiv = PROJETS[(i + 1) % PROJETS.length];
+    $("voisins").innerHTML =
+      '<a class="suite-prec" href="' + pageProjet(prec) + '"><span>← ' + prec.ref + "</span><b>" + prec.titre + "</b></a>" +
+      '<a class="suite-suiv" href="' + pageProjet(suiv) + '"><span>' + suiv.ref + " →</span><b>" + suiv.titre + "</b></a>";
+  }
+}
+
+/* ---------- 3a. Tableau de synthèse E5 (synthese.html) ---------- */
+const tableau = $("tableau");
+if (tableau) {
+  let html = "<thead><tr><th scope='col' style='text-align:left'>Réalisation</th>";
+  codes.forEach(c => html += "<th scope='col'><b>" + c + "</b></th>");
+  html += "</tr></thead><tbody>";
+  let n = 0;   // numéro de la coche, pour les faire apparaître l'une après l'autre
+  PROJETS.forEach(function (p, i) {
+    html += "<tr data-i='" + i + "'><th scope='row'><a href='" + pageProjet(p) + "'><small>" + p.ref + "</small>" + p.titre + "</a></th>";
+    codes.forEach(function (c) {
+      html += p.competences.includes(c)
+        ? "<td><span class='coche' style='--n:" + (n++) + "' aria-label='oui'>✓</span></td>"
+        : "<td class='vide'>–</td>";
+    });
+    html += "</tr>";
+  });
+  // Ligne "Total" calculée automatiquement
+  html += "</tbody><tfoot><tr><th>Total</th>";
+  codes.forEach(c => html += "<td>" + PROJETS.filter(p => p.competences.includes(c)).length + "</td>");
+  html += "</tr></tfoot>";
+  tableau.innerHTML = html;
+  // Un clic n'importe où sur la ligne ouvre la fiche de la réalisation
+  tableau.querySelectorAll("tbody tr").forEach(tr => tr.addEventListener("click", () => { location.href = pageProjet(PROJETS[Number(tr.dataset.i)]); }));
+  $("legende").innerHTML = codes.map(c => "<div><dt>" + c + "</dt><dd>" + COMPETENCES[c] + "</dd></div>").join("");
+}
+
+/* ---------- 3b. Chiffres clés de l'accueil, calculés depuis les données ---------- */
+if ($("nb-projets")) {
+  const couvertes = codes.filter(c => PROJETS.some(p => p.competences.includes(c))).length;
+  $("nb-projets").textContent = PROJETS.length;
+  $("nb-competences").textContent = couvertes + "/" + codes.length;
+  // Tuile "réalisations" : une case par réalisation ; tuile "compétences" : anneau rempli à la bonne proportion
+  $("cases").innerHTML = PROJETS.map((p, i) => '<i style="--i:' + i + '" title="' + p.ref + '"></i>').join("");
+  $("anneau-comp").style.setProperty("--ratio", couvertes / codes.length);
+}
+
+/* ---------- 4. Visionneuse de PDF (document.html?f=fichier.pdf) ---------- */
+const cadreDoc = $("doc-cadre");
+if (cadreDoc) {
+  // Seuls les PDF connus du site s'ouvrent : ceux des réalisations et ceux de DOCUMENTS
+  const connus = Object.assign({}, DOCUMENTS);
+  PROJETS.forEach(p => (p.documents || []).forEach(d => {
+    if (/\.pdf$/i.test(d.href)) connus[d.href] = { titre: p.titre, rubrique: p.ref + " · " + d.label.replace(/\s*\(.*\)$/, ""), retour: pageProjet(p) };
+  }));
+  const f = new URLSearchParams(location.search).get("f");
+  const info = connus[f];
+  if (!info) {
+    $("doc-titre").textContent = "Document introuvable";
+    $("visionneuse").remove();
+    $("doc-mobile").textContent = "Ce document n'existe pas ou n'est plus disponible.";
+  } else {
+    document.title = info.titre + " · Issak Dirir";
+    $("doc-kicker").textContent = info.rubrique;
+    $("doc-titre").textContent = info.titre;
+    $("doc-retour").href = info.retour;
+    $("doc-retour").textContent = info.retour === "index.html" ? "← Retour à l'accueil" : "← Retour";
+    cadreDoc.src = f + "#view=FitH";
+    $("doc-actions").innerHTML =
+      '<a class="pill pill-signal" href="' + f + '">Ouvrir le PDF</a>' +
+      '<a class="pill pill-ligne" href="' + f + '" download>Télécharger</a>';
+  }
+}
+
+/* ---------- 5a. Menu sur mobile (bouton à deux traits) ---------- */
+const nav = $("nav");
+const burger = $("burger");
+if (burger) {
+  burger.addEventListener("click", function () {
+    const ouvert = nav.classList.toggle("ouvert");
+    burger.setAttribute("aria-expanded", ouvert);
+    burger.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("ouvert")) burger.click(); });
+}
+
+/* ---------- 5b. Copier l'adresse e-mail (contact.html) ---------- */
+const toast = $("toast");
 function afficherMessage(texte) {
   toast.textContent = texte;
   toast.classList.add("montre");
   setTimeout(() => toast.classList.remove("montre"), 1800);
 }
-document.getElementById("copier").addEventListener("click", function () {
-  const email = document.getElementById("email").textContent;
-  navigator.clipboard.writeText(email)
-    .then(() => afficherMessage("Adresse e-mail copiée"))
-    .catch(() => afficherMessage(email));
-});
+if ($("copier")) {
+  $("copier").addEventListener("click", function () {
+    const email = $("email").textContent;
+    navigator.clipboard.writeText(email)
+      .then(() => afficherMessage("Adresse e-mail copiée"))
+      .catch(() => afficherMessage(email));
+  });
+}
 
 /* =====================================================================
-   ANIMATIONS DE LA PAGE
-   (la scène 3D de l'accueil est dans scene3d.js)
+   ANIMATIONS
    ===================================================================== */
 
 /* ---------- 6. Apparition au défilement ---------- */
-// Les titres de section montent derrière un masque, les blocs glissent doucement.
+// Les titres montent derrière un masque, les blocs glissent doucement.
 document.querySelectorAll(".titre, .geant").forEach(function (t) {
   // chaque ligne du titre (séparées par <br>) est enveloppée pour être révélée seule
   t.innerHTML = t.innerHTML.split(/<br\s*\/?>/i)
@@ -145,7 +223,7 @@ document.querySelectorAll(".titre, .geant").forEach(function (t) {
     .join("");
   t.classList.add("reveal-titre");
 });
-document.querySelectorAll(".kicker, .sous-titre, .ledger > li, .tuile, .travail, .table-scroll, .fil > li, .accordeon details, .ligne, .sources, .profil, .filtres")
+document.querySelectorAll(".kicker, .sous-titre, .ledger > li, .tuile, .travail, .porte, .table-scroll, .fil > li, .accordeon details, .ligne, .sources, .profil, .filtres, .suite a")
   .forEach(function (el) {
     if (el.closest(".hero")) return;
     el.classList.add("reveal");
@@ -176,43 +254,41 @@ if (!moinsAnimations) {
   document.querySelectorAll(".tuile strong").forEach(el => obs.observe(el));
 }
 
-/* ---------- 8. Navigation : pilule qui se compacte, lien actif ---------- */
-const nav = document.getElementById("nav");
-const liens = document.querySelectorAll(".nav nav a");
-const cibles = Array.from(liens).map(a => document.querySelector(a.getAttribute("href")));
+/* ---------- 8. Navigation : la pilule se compacte, barre de progression ---------- */
 const barre = document.createElement("div");
 barre.className = "progression";
 document.body.prepend(barre);
+// Sur l'accueil, la pilule reste transparente au-dessus de la scène 3D
+const seuilCompacte = page === "index" ? innerHeight * 0.5 : 24;
 function auDefilement() {
   const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
   barre.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
-  nav.classList.toggle("compacte", y > innerHeight * 0.5);
-  let actif = -1;
-  cibles.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) actif = i; });
-  liens.forEach((a, i) => a.classList.toggle("actif", i === actif));
+  nav.classList.toggle("compacte", y > seuilCompacte);
 }
 addEventListener("scroll", auDefilement, { passive: true });
 auDefilement();
 
 /* ---------- 9. Bandeau d'outils : défilement infini, accéléré par le scroll ---------- */
-const outils = [...new Set(PROJETS.flatMap(p => p.outils).concat(["PowerShell", "Bash", "Salesforce", "Office 365"]))];
-const piste = document.getElementById("bandeau");
-piste.innerHTML = outils.concat(outils).map(o => "<span>" + o + "</span>").join("");
-let decalage = 0, vitesse = 0, dernierY = scrollY, sens = -1;
-(function defiler() {
-  const y = scrollY, dy = y - dernierY;
-  if (dy !== 0) sens = dy > 0 ? -1 : 1;                    // le bandeau suit le sens du défilement
-  vitesse += (Math.abs(dy) * 0.35 - vitesse) * 0.08;
-  dernierY = y;
-  if (!moinsAnimations) decalage += sens * (0.6 + vitesse);
-  const moitie = piste.scrollWidth / 2;
-  if (moitie > 0) { if (-decalage >= moitie) decalage += moitie; if (decalage > 0) decalage -= moitie; }
-  piste.style.translate = decalage + "px 0";
-  requestAnimationFrame(defiler);
-})();
+const piste = $("bandeau");
+if (piste) {
+  const outils = [...new Set(PROJETS.flatMap(p => p.outils).concat(["PowerShell", "Bash", "Salesforce", "Office 365"]))];
+  piste.innerHTML = outils.concat(outils).map(o => "<span>" + o + "</span>").join("");
+  let decalage = 0, vitesse = 0, dernierY = scrollY, sens = -1;
+  (function defiler() {
+    const y = scrollY, dy = y - dernierY;
+    if (dy !== 0) sens = dy > 0 ? -1 : 1;                    // le bandeau suit le sens du défilement
+    vitesse += (Math.abs(dy) * 0.35 - vitesse) * 0.08;
+    dernierY = y;
+    if (!moinsAnimations) decalage += sens * (0.6 + vitesse);
+    const moitie = piste.scrollWidth / 2;
+    if (moitie > 0) { if (-decalage >= moitie) decalage += moitie; if (decalage > 0) decalage -= moitie; }
+    piste.style.translate = decalage + "px 0";
+    requestAnimationFrame(defiler);
+  })();
+}
 
 /* ---------- 10. Carte de profil : inclinaison 3D vers la souris + reflet ---------- */
-const profil = document.getElementById("profil");
+const profil = $("profil");
 if (profil && !moinsAnimations && matchMedia("(hover: hover)").matches) {
   profil.addEventListener("pointermove", function (e) {
     const r = profil.getBoundingClientRect();
@@ -237,12 +313,12 @@ haut.addEventListener("click", () => scrollTo({ top: 0 }));
 document.body.appendChild(haut);
 addEventListener("scroll", function () {
   const h = document.documentElement.scrollHeight - innerHeight;
-  haut.style.setProperty("--p", scrollY / h);
-  haut.classList.toggle("montre", scrollY > innerHeight * 1.5);
+  haut.style.setProperty("--p", h > 0 ? scrollY / h : 0);
+  haut.classList.toggle("montre", scrollY > innerHeight * 1.2);
 }, { passive: true });
 
-/* ---------- 12. Écran de connexion (court, se passe au clic) ---------- */
-const connexion = document.getElementById("connexion");
+/* ---------- 12. Écran de connexion de l'accueil (une fois par visite) ---------- */
+const connexion = $("connexion");
 if (connexion) {
   const fermerConnexion = () => { connexion.classList.add("fini"); setTimeout(() => connexion.remove(), 900); };
   if (moinsAnimations || sessionStorageLu("vu")) connexion.remove();
@@ -252,82 +328,74 @@ function sessionStorageLu(cle) {
   try { const v = sessionStorage.getItem(cle); sessionStorage.setItem(cle, "1"); return v; } catch (e) { return null; }
 }
 
-/* ---------- 13. Domaines : la liste géante suit le défilement ---------- */
-const services = document.getElementById("services");
-const itemsServices = services.querySelectorAll(".services-liste li");
-const visuels = services.querySelectorAll(".srv-svg");
-const pointsServices = services.querySelectorAll(".services-points i");
-let serviceActif = 0;
-function majServices() {
-  const r = services.getBoundingClientRect(), course = r.height - innerHeight;
-  const p = course > 0 ? Math.min(0.999, Math.max(0, -r.top / course)) : 0;
-  const i = Math.floor(p * itemsServices.length);
-  if (i === serviceActif) return;
-  serviceActif = i;
-  [itemsServices, visuels, pointsServices].forEach(liste => liste.forEach((el, k) => el.classList.toggle("active", k === i)));
+/* ---------- 13. Domaines de l'accueil : la liste géante suit le défilement ---------- */
+const services = $("services");
+if (services) {
+  const itemsServices = services.querySelectorAll(".services-liste li");
+  const visuels = services.querySelectorAll(".srv-svg");
+  const pointsServices = services.querySelectorAll(".services-points i");
+  let serviceActif = 0;
+  const majServices = function () {
+    const r = services.getBoundingClientRect(), course = r.height - innerHeight;
+    const p = course > 0 ? Math.min(0.999, Math.max(0, -r.top / course)) : 0;
+    const i = Math.floor(p * itemsServices.length);
+    if (i === serviceActif) return;
+    serviceActif = i;
+    [itemsServices, visuels, pointsServices].forEach(liste => liste.forEach((el, k) => el.classList.toggle("active", k === i)));
+  };
+  addEventListener("scroll", majServices, { passive: true });
+  // Un clic sur un domaine fait défiler jusqu'à lui
+  itemsServices.forEach((li, k) => li.addEventListener("click", () => {
+    const course = services.offsetHeight - innerHeight;
+    scrollTo({ top: services.offsetTop + course * (k + 0.5) / itemsServices.length });
+  }));
 }
-addEventListener("scroll", majServices, { passive: true });
-// Un clic sur un domaine fait défiler jusqu'à lui
-itemsServices.forEach((li, k) => li.addEventListener("click", () => {
-  const course = services.offsetHeight - innerHeight;
-  scrollTo({ top: services.offsetTop + course * (k + 0.5) / itemsServices.length });
-}));
 
-/* ---------- 14. Points de navigation sur le côté ---------- */
-const points = document.querySelectorAll("#points a");
-const sectionsPoints = Array.from(points).map(a => document.getElementById(a.dataset.cible));
-function majPoints() {
-  let actif = 0;
-  sectionsPoints.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.5) actif = i; });
-  points.forEach((a, i) => a.classList.toggle("actif", i === actif));
-  // sur fond clair (synthèse), les points passent en sombre
-  const claire = document.getElementById("synthese").getBoundingClientRect();
-  document.getElementById("points").classList.toggle("sur-clair", claire.top < innerHeight / 2 && claire.bottom > innerHeight / 2);
+/* ---------- 14. Autres travaux : carrousel horizontal ---------- */
+const pisteTravaux = $("travaux-piste");
+if (pisteTravaux) {
+  const cartesTravaux = pisteTravaux.querySelectorAll(".travail");
+  const compteur = $("compteur");
+  const largeurPas = () => cartesTravaux[0].getBoundingClientRect().width + 16;
+  $("prec").addEventListener("click", () => pisteTravaux.scrollBy({ left: -largeurPas(), behavior: "smooth" }));
+  $("suiv").addEventListener("click", () => pisteTravaux.scrollBy({ left: largeurPas(), behavior: "smooth" }));
+  pisteTravaux.addEventListener("scroll", () => {
+    const i = Math.round(pisteTravaux.scrollLeft / largeurPas());
+    compteur.textContent = Math.min(cartesTravaux.length, i + 1) + " / " + cartesTravaux.length;
+  }, { passive: true });
+  compteur.textContent = "1 / " + cartesTravaux.length;
+  // Glisser à la souris (au doigt, le défilement natif suffit)
+  let tire = false, tireX = 0, tireDepart = 0, aGlisse = false;
+  pisteTravaux.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse") return;
+    tire = true; aGlisse = false; tireX = e.clientX; tireDepart = pisteTravaux.scrollLeft; pisteTravaux.classList.add("tire");
+  });
+  addEventListener("pointermove", e => {
+    if (!tire) return;
+    if (Math.abs(e.clientX - tireX) > 5) aGlisse = true;
+    pisteTravaux.scrollLeft = tireDepart - (e.clientX - tireX);
+  });
+  addEventListener("pointerup", () => { tire = false; pisteTravaux.classList.remove("tire"); });
+  pisteTravaux.addEventListener("click", e => { if (aGlisse) { e.preventDefault(); aGlisse = false; } }, true);
+  pisteTravaux.addEventListener("dragstart", e => e.preventDefault());
 }
-addEventListener("scroll", majPoints, { passive: true });
-majPoints();
 
-/* ---------- 15. Autres travaux : carrousel horizontal ---------- */
-const pisteTravaux = document.getElementById("travaux-piste");
-const cartesTravaux = pisteTravaux.querySelectorAll(".travail");
-const compteur = document.getElementById("compteur");
-function largeurPas() { return cartesTravaux[0].getBoundingClientRect().width + 16; }
-document.getElementById("prec").addEventListener("click", () => pisteTravaux.scrollBy({ left: -largeurPas(), behavior: "smooth" }));
-document.getElementById("suiv").addEventListener("click", () => pisteTravaux.scrollBy({ left: largeurPas(), behavior: "smooth" }));
-pisteTravaux.addEventListener("scroll", () => {
-  const i = Math.round(pisteTravaux.scrollLeft / largeurPas());
-  compteur.textContent = Math.min(cartesTravaux.length, i + 1) + " / " + cartesTravaux.length;
-}, { passive: true });
-compteur.textContent = "1 / " + cartesTravaux.length;
-// Glisser à la souris (au doigt, le défilement natif suffit)
-let tire = false, tireX = 0, tireDepart = 0, aGlisse = false;
-pisteTravaux.addEventListener("pointerdown", e => {
-  if (e.pointerType !== "mouse") return;
-  tire = true; aGlisse = false; tireX = e.clientX; tireDepart = pisteTravaux.scrollLeft; pisteTravaux.classList.add("tire");
-});
-addEventListener("pointermove", e => {
-  if (!tire) return;
-  if (Math.abs(e.clientX - tireX) > 5) aGlisse = true;
-  pisteTravaux.scrollLeft = tireDepart - (e.clientX - tireX);
-});
-addEventListener("pointerup", () => { tire = false; pisteTravaux.classList.remove("tire"); });
-pisteTravaux.addEventListener("click", e => { if (aGlisse) { e.preventDefault(); aGlisse = false; } }, true);
-pisteTravaux.addEventListener("dragstart", e => e.preventDefault());
+/* ---------- 15. Synthèse : un empilement de cubes 3D par compétence ---------- */
+const cubes = $("cubes");
+if (cubes) {
+  cubes.innerHTML = codes.map(function (c) {
+    const nb = PROJETS.filter(p => p.competences.includes(c)).length;
+    let pile = "";
+    for (let k = 0; k < nb; k++) pile += '<i class="cube" style="--k:' + k + '"><b></b><b></b><b></b></i>';
+    return '<div class="colonne"><div class="pile" style="--nb:' + nb + '">' + pile + "</div>" +
+      "<strong>" + nb + "</strong><span>" + c + "</span></div>";
+  }).join("");
+  cubes.classList.add("reveal");
+  observateur.observe(cubes);
+}
 
-/* ---------- 16. Synthèse : un empilement de cubes 3D par compétence ---------- */
-const cubes = document.getElementById("cubes");
-cubes.innerHTML = codes.map(function (c) {
-  const nb = PROJETS.filter(p => p.competences.includes(c)).length;
-  let pile = "";
-  for (let k = 0; k < nb; k++) pile += '<i class="cube" style="--k:' + k + '"><b></b><b></b><b></b></i>';
-  return '<div class="colonne"><div class="pile" style="--nb:' + nb + '">' + pile + "</div>" +
-    "<strong>" + nb + "</strong><span>" + c + "</span></div>";
-}).join("");
-cubes.classList.add("reveal");
-observateur.observe(cubes);
-
-/* ---------- 17. Tuiles des chiffres clés : lueur qui suit la souris ---------- */
-document.querySelectorAll(".tuile").forEach(function (t) {
+/* ---------- 16. Tuiles et portes : lueur qui suit la souris ---------- */
+document.querySelectorAll(".tuile, .porte").forEach(function (t) {
   t.addEventListener("pointermove", function (e) {
     const r = t.getBoundingClientRect();
     t.style.setProperty("--mx", (e.clientX - r.left) + "px");

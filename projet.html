@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réalisation · Issak Dirir</title>
+  <meta name="description" content="Fiche d'une réalisation du portfolio d'Issak Dirir.">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261230m">
+</head>
+<body class="sous" data-page="projet">
+
+  <!-- ===== Navigation (identique sur toutes les pages) ===== -->
+  <header class="nav" id="nav">
+    <a class="logo" href="index.html" aria-label="Accueil">ID<span>.</span></a>
+    <nav id="menu" aria-label="Menu principal">
+      <a class="mobile-seul" href="index.html">Accueil</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="travaux.html">Travaux</a>
+      <a href="synthese.html">Synthèse E5</a>
+      <a href="veille.html">Veille</a>
+      <a class="mobile-seul" href="contact.html">Contact</a>
+    </nav>
+    <a class="pill pill-signal" href="contact.html">Me contacter</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i></button>
+  </header>
+
+  <main id="haut">
+
+    <article class="section wrap fiche" id="fiche">
+      <a class="retour" href="realisations.html">← Toutes les réalisations</a>
+      <div id="fiche-contenu"><p class="sous-titre">Chargement de la réalisation…</p></div>
+      <noscript><p>Activez JavaScript pour afficher cette réalisation.</p></noscript>
+      <nav class="voisins" id="voisins" aria-label="Autres réalisations"></nav>
+    </article>
+  </main>
+
+  <footer class="pied">
+    <div class="wrap pied-inner">
+      <span>© 2026 Issak Dirir · Portfolio BTS SIO option SISR</span>
+      <span>Hébergé sur GitHub Pages</span>
+    </div>
+  </footer>
+
+  <!-- Message "Adresse copiée" -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- projets.js doit être chargé AVANT script.js, qui utilise ses données -->
+  <script src="projets.js?v=20261230m"></script>
+  <script src="script.js?v=20261230m"></script>
+
+</body>
+</html>

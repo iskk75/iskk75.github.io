@@ -9,6 +9,10 @@
    - missions   : liste simple, affichée sous le titre « Missions »
    - details    : rubriques libres, chacune { titre, texte } ou { titre, liste }
    - documents  : fichiers liés, chacun { label, href, telecharger: true/false }
+                  (les PDF s'ouvrent dans la visionneuse document.html,
+                   les fichiers avec telecharger: true se téléchargent)
+
+   Chaque réalisation a sa propre page : projet.html?ref=RP-01, etc.
    ===================================================================== */
 
 /* Les 6 compétences du bloc 1 du BTS SIO (colonnes du tableau E5) */
@@ -202,15 +206,29 @@ const PROJETS = [
     cadre: "Projet personnel",
     lieu: "GitHub Pages",
     periode: "2026",
-    resume: "Ce site : HTML, CSS et JavaScript sans bibliothèque, hébergé sur GitHub Pages.",
+    resume: "Ce site : plusieurs pages en HTML, CSS et JavaScript, une scène 3D three.js, hébergé sur GitHub Pages.",
     contexte: "Présenter mon parcours et mes compétences aux jurys et aux recruteurs, avec un site simple à mettre à jour.",
     missions: [
       "Structure du site en HTML sémantique",
       "Mise en page responsive en CSS (ordinateur et mobile)",
-      "Réalisations stockées dans un seul fichier JavaScript, d'où sont générés la grille et le tableau E5",
+      "Site en plusieurs pages (parcours, réalisations, travaux, synthèse E5, veille, contact) avec un menu commun",
+      "Réalisations stockées dans un seul fichier JavaScript, d'où sont générés la grille, les fiches et le tableau E5",
+      "Visionneuse intégrée : les PDF s'ouvrent dans le site, sans nouvel onglet",
       "Versionnement avec Git et hébergement sur GitHub Pages"
     ],
     outils: ["HTML", "CSS", "JavaScript", "Git", "GitHub Pages"],
     competences: ["B1.3", "B1.6"]
   }
 ];
+
+/* Documents qui ne sont pas liés à une réalisation, affichés dans la
+   visionneuse document.html (titre affiché et page de retour). Les PDF des
+   réalisations y sont ajoutés automatiquement depuis PROJETS. */
+const DOCUMENTS = {
+  "CR_TP_DATACLOUD_Services.pdf": { titre: "DATACLOUD SERVICES : réseau segmenté et sécurisé", rubrique: "Autres travaux · Compte rendu", retour: "travaux.html" },
+  "CR_TP_QoS_Cisco.pdf": { titre: "Qualité de service sur un routeur Cisco", rubrique: "Autres travaux · Compte rendu", retour: "travaux.html" },
+  "CR_TP_ACL_IPv4.pdf": { titre: "Listes de contrôle d'accès IPv4", rubrique: "Autres travaux · Compte rendu", retour: "travaux.html" },
+  "CR_TP_TrueNAS.pdf": { titre: "NAS TrueNAS CORE 13", rubrique: "Autres travaux · Compte rendu", retour: "travaux.html" },
+  "Certificat_scolarite_BTS_SIO_2025-2026.pdf": { titre: "Certificat de scolarité 2025-2026", rubrique: "Parcours · Attestation", retour: "parcours.html" },
+  "cv-issak-dirir.pdf": { titre: "Curriculum vitæ", rubrique: "CV", retour: "index.html" }
+};
